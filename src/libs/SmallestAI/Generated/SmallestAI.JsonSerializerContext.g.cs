@@ -135,6 +135,10 @@ namespace SmallestAI
 
             typeof(global::SmallestAI.JsonConverters.WavesV1ChatCompletionsPostParametersXExpireContentNullableJsonConverter),
 
+            typeof(global::SmallestAI.JsonConverters.ChatCompletionRequestModelJsonConverter),
+
+            typeof(global::SmallestAI.JsonConverters.ChatCompletionRequestModelNullableJsonConverter),
+
             typeof(global::SmallestAI.JsonConverters.ElectronToolCallTypeJsonConverter),
 
             typeof(global::SmallestAI.JsonConverters.ElectronToolCallTypeNullableJsonConverter),
@@ -260,6 +264,7 @@ namespace SmallestAI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.SttErrorResponseErrors), TypeInfoPropertyName = "SttErrorResponseErrors2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.SttErrorResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1ChatCompletionsPostParametersXExpireContent), TypeInfoPropertyName = "WavesV1ChatCompletionsPostParametersXExpireContent2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ChatCompletionRequestModel), TypeInfoPropertyName = "ChatCompletionRequestModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ElectronToolCallType), TypeInfoPropertyName = "ElectronToolCallType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ElectronToolCallFunction))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ElectronToolCall))]

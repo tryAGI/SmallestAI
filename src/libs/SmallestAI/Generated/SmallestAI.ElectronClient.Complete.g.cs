@@ -502,7 +502,7 @@ namespace SmallestAI
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Bad request: schema validation, unsupported parameter (`n > 1`, `prompt_logprobs`), context length exceeded, or invalid field value forwarded by the model (`type: invalid_request_error`). Also returned when your credits are used up (`type` and `code`: `insufficient_quota`).
+                            // Bad request: schema validation, unsupported parameter (`n > 1`, `prompt_logprobs`), context length exceeded, or invalid field value forwarded by the model, or a `model` the region doesn't serve (`type: invalid_request_error`). Also returned when your credits are used up (`type` and `code`: `insufficient_quota`).
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
@@ -938,7 +938,10 @@ namespace SmallestAI
         /// </summary>
         /// <param name="xExpireContent"></param>
         /// <param name="model">
-        /// Model ID. Currently only `"electron"`.
+        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
+        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
+        /// message lists the models that region serves. Send `electron-2.0`<br/>
+        /// requests to `api.india.smallest.ai` if you are outside India.
         /// </param>
         /// <param name="messages">
         /// Chat history. Standard OpenAI message array.
@@ -1003,7 +1006,7 @@ namespace SmallestAI
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::SmallestAI.ChatCompletion> CompleteAsync(
-            string model,
+            global::SmallestAI.ChatCompletionRequestModel model,
             global::System.Collections.Generic.IList<global::SmallestAI.ElectronMessage> messages,
             global::SmallestAI.WavesV1ChatCompletionsPostParametersXExpireContent? xExpireContent = default,
             double? temperature = default,
