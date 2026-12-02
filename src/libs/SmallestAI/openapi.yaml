@@ -1057,7 +1057,7 @@
             }
           },
           "400": {
-            "description": "Bad request: schema validation, unsupported parameter\n(`n > 1`, `prompt_logprobs`), context length exceeded, or\ninvalid field value forwarded by the model\n(`type: invalid_request_error`). Also returned when your credits\nare used up (`type` and `code`: `insufficient_quota`).\n",
+            "description": "Bad request: schema validation, unsupported parameter\n(`n > 1`, `prompt_logprobs`), context length exceeded, or\ninvalid field value forwarded by the model, or a `model` the\nregion doesn't serve (`type: invalid_request_error`). Also returned when your credits\nare used up (`type` and `code`: `insufficient_quota`).\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -2465,6 +2465,15 @@
         ],
         "title": "WavesV1ChatCompletionsPostParametersXExpireContent"
       },
+      "ChatCompletionRequestModel": {
+        "type": "string",
+        "enum": [
+          "electron",
+          "electron-2.0"
+        ],
+        "description": "Model ID. `electron-2.0` is served in the India region only. In the\nUSA region it returns `400` (`invalid_request_error`), and the\nmessage lists the models that region serves. Send `electron-2.0`\nrequests to `api.india.smallest.ai` if you are outside India.\n",
+        "title": "ChatCompletionRequestModel"
+      },
       "ElectronToolCallType": {
         "type": "string",
         "enum": [
@@ -2645,8 +2654,8 @@
         "type": "object",
         "properties": {
           "model": {
-            "type": "string",
-            "description": "Model ID. Currently only `\"electron\"`."
+            "$ref": "#/components/schemas/ChatCompletionRequestModel",
+            "description": "Model ID. `electron-2.0` is served in the India region only. In the\nUSA region it returns `400` (`invalid_request_error`), and the\nmessage lists the models that region serves. Send `electron-2.0`\nrequests to `api.india.smallest.ai` if you are outside India.\n"
           },
           "messages": {
             "type": "array",

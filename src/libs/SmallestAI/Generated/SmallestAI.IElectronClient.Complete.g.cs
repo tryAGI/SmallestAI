@@ -265,7 +265,10 @@ namespace SmallestAI
         /// </summary>
         /// <param name="xExpireContent"></param>
         /// <param name="model">
-        /// Model ID. Currently only `"electron"`.
+        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
+        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
+        /// message lists the models that region serves. Send `electron-2.0`<br/>
+        /// requests to `api.india.smallest.ai` if you are outside India.
         /// </param>
         /// <param name="messages">
         /// Chat history. Standard OpenAI message array.
@@ -330,7 +333,7 @@ namespace SmallestAI
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::SmallestAI.ChatCompletion> CompleteAsync(
-            string model,
+            global::SmallestAI.ChatCompletionRequestModel model,
             global::System.Collections.Generic.IList<global::SmallestAI.ElectronMessage> messages,
             global::SmallestAI.WavesV1ChatCompletionsPostParametersXExpireContent? xExpireContent = default,
             double? temperature = default,

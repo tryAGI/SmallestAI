@@ -10,11 +10,15 @@ namespace SmallestAI
     public sealed partial class ChatCompletionRequest
     {
         /// <summary>
-        /// Model ID. Currently only `"electron"`.
+        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
+        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
+        /// message lists the models that region serves. Send `electron-2.0`<br/>
+        /// requests to `api.india.smallest.ai` if you are outside India.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::SmallestAI.JsonConverters.ChatCompletionRequestModelJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string Model { get; set; }
+        public required global::SmallestAI.ChatCompletionRequestModel Model { get; set; }
 
         /// <summary>
         /// Chat history. Standard OpenAI message array.
@@ -152,7 +156,10 @@ namespace SmallestAI
         /// Initializes a new instance of the <see cref="ChatCompletionRequest" /> class.
         /// </summary>
         /// <param name="model">
-        /// Model ID. Currently only `"electron"`.
+        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
+        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
+        /// message lists the models that region serves. Send `electron-2.0`<br/>
+        /// requests to `api.india.smallest.ai` if you are outside India.
         /// </param>
         /// <param name="messages">
         /// Chat history. Standard OpenAI message array.
@@ -217,7 +224,7 @@ namespace SmallestAI
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ChatCompletionRequest(
-            string model,
+            global::SmallestAI.ChatCompletionRequestModel model,
             global::System.Collections.Generic.IList<global::SmallestAI.ElectronMessage> messages,
             double? temperature,
             double? topP,
@@ -237,7 +244,7 @@ namespace SmallestAI
             string? user,
             string? promptCacheKey)
         {
-            this.Model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            this.Model = model;
             this.Messages = messages ?? throw new global::System.ArgumentNullException(nameof(messages));
             this.Temperature = temperature;
             this.TopP = topP;
