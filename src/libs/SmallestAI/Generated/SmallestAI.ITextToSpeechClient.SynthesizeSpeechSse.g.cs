@@ -94,9 +94,9 @@ namespace SmallestAI
         /// </param>
         /// <param name="model">
         /// TTS model to route the request to. Controls which model pool serves<br/>
-        /// this synthesis. If you omit `model`, it's picked from the voice: Pro catalog voices use `lightning_v3.1_pro`, all others `lightning_v3.1`.<br/>
-        /// - `lightning_v3.1`: standard Lightning v3.1. Retiring on Nov<br/>
-        ///   30, 2026; use `lightning_v3.1_pro`.<br/>
+        /// this synthesis. If you omit `model`, `lightning_v3.1_pro` serves the request.<br/>
+        /// - `lightning_v3.1`: standard Lightning v3.1. Retired on Nov<br/>
+        ///   30, 2026; served by `lightning_v3.1_pro`.<br/>
         /// - `lightning_v3.1_pro` — Lightning v3.1 Pro pool. Improved audio<br/>
         ///   quality and naturalness, with a curated voice catalog. See the<br/>
         ///   [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro)<br/>
@@ -107,7 +107,7 @@ namespace SmallestAI
         ///   for these three languages only; all other languages are<br/>
         ///   unchanged. `lightning_v3.1_pro_10_26` remains available until<br/>
         ///   2026-12-28. See [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
-        /// Same concurrency and latency profile across all three. Other request<br/>
+        /// Same concurrency and latency profile across both Pro values. Other request<br/>
         /// parameters behave identically.
         /// </param>
         /// <param name="sampleRate">
@@ -125,7 +125,7 @@ namespace SmallestAI
         /// Pro pool defaults to **`en + hi`** (mixed Indian + Western English<br/>
         /// coverage, auto-detected from the input text).<br/>
         /// Each voice has its own `tags.language` set in the voice catalog —<br/>
-        /// query `GET /waves/v1/lightning-v3.1/get_voices`. Pass a language<br/>
+        /// query `GET /waves/v1/lightning-v3.1-pro/get_voices`. Pass a language<br/>
         /// the voice was trained on; passing other codes is accepted by the<br/>
         /// API but produces English-pronounced output.<br/>
         /// **`auto` (recommended for cross-language use cases):** routes internally<br/>
@@ -133,14 +133,10 @@ namespace SmallestAI
         /// across all supported languages when `auto` is set; the platform<br/>
         /// handles language-appropriate routing without needing a code per<br/>
         /// call.<br/>
-        /// **On `lightning_v3.1`** — 20 supported languages:<br/>
-        /// - 10 European: English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian<br/>
-        /// - 10 Indic: Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam<br/>
-        /// **On `lightning_v3.1_pro`** — 31 supported languages (adds 11 over base):<br/>
-        /// - 13 European: base 10 plus Greek (`el`), Finnish (`fi`), Norwegian (`no`)<br/>
+        /// **On `lightning_v3.1_pro`**: 31 supported languages:<br/>
+        /// - 13 European: English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian, Greek (`el`), Finnish (`fi`), Norwegian (`no`)<br/>
         /// - 8 Asian &amp; Middle Eastern: Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Indonesian (`id`), Malay (`ms`), Vietnamese (`vi`), Turkish (`tr`), Arabic (`ar`)<br/>
-        /// - 10 Indic: same as base<br/>
-        /// - `el`, `fi`, `no`, `zh`, `ja`, `ko`, `id`, `ms`, `vi` and `tr` work only on `lightning_v3.1_pro`. `lightning_v3.1` rejects them with `Language '&lt;code&gt;' is not supported on the lightning_v3.1 model`.<br/>
+        /// - 10 Indic: Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam<br/>
         /// - Pass `en` → UK + American accented English.<br/>
         /// - Pass `hi` → Indian accented English + Hindi (code-switching).<br/>
         /// - Omit `language` → defaults to `en + hi` (mixed Indian + Western English coverage, auto-detected from input text).<br/>
@@ -235,7 +231,7 @@ namespace SmallestAI
         /// Default Value: pcm
         /// </param>
         /// <param name="pronunciationDicts">
-        /// The IDs of the pronunciation dictionaries to use for speech generation. Available on both `lightning_v3.1` and `lightning_v3.1_pro`.
+        /// The IDs of the pronunciation dictionaries to use for speech generation. Available on `lightning_v3.1_pro`.
         /// </param>
         /// <param name="wordTimestamps">
         /// **WebSocket-only feature.** Accepted on this endpoint but ignored — no per-word timing information is returned in the sync HTTP or SSE response shape. To receive `status: "word_timestamp"` frames with per-word `{ id, word, start, end }` data, use the WebSocket endpoint `wss://api.smallest.ai/waves/v1/tts/live`. See [Word-level timestamps](/models/text-to-speech/word-timestamps).<br/>

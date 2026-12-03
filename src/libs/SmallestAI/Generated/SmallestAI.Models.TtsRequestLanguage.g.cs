@@ -10,7 +10,7 @@ namespace SmallestAI
     /// Pro pool defaults to **`en + hi`** (mixed Indian + Western English<br/>
     /// coverage, auto-detected from the input text).<br/>
     /// Each voice has its own `tags.language` set in the voice catalog —<br/>
-    /// query `GET /waves/v1/lightning-v3.1/get_voices`. Pass a language<br/>
+    /// query `GET /waves/v1/lightning-v3.1-pro/get_voices`. Pass a language<br/>
     /// the voice was trained on; passing other codes is accepted by the<br/>
     /// API but produces English-pronounced output.<br/>
     /// **`auto` (recommended for cross-language use cases):** routes internally<br/>
@@ -18,14 +18,10 @@ namespace SmallestAI
     /// across all supported languages when `auto` is set; the platform<br/>
     /// handles language-appropriate routing without needing a code per<br/>
     /// call.<br/>
-    /// **On `lightning_v3.1`** — 20 supported languages:<br/>
-    /// - 10 European: English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian<br/>
-    /// - 10 Indic: Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam<br/>
-    /// **On `lightning_v3.1_pro`** — 31 supported languages (adds 11 over base):<br/>
-    /// - 13 European: base 10 plus Greek (`el`), Finnish (`fi`), Norwegian (`no`)<br/>
+    /// **On `lightning_v3.1_pro`**: 31 supported languages:<br/>
+    /// - 13 European: English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian, Greek (`el`), Finnish (`fi`), Norwegian (`no`)<br/>
     /// - 8 Asian &amp; Middle Eastern: Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Indonesian (`id`), Malay (`ms`), Vietnamese (`vi`), Turkish (`tr`), Arabic (`ar`)<br/>
-    /// - 10 Indic: same as base<br/>
-    /// - `el`, `fi`, `no`, `zh`, `ja`, `ko`, `id`, `ms`, `vi` and `tr` work only on `lightning_v3.1_pro`. `lightning_v3.1` rejects them with `Language '&lt;code&gt;' is not supported on the lightning_v3.1 model`.<br/>
+    /// - 10 Indic: Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam<br/>
     /// - Pass `en` → UK + American accented English.<br/>
     /// - Pass `hi` → Indian accented English + Hindi (code-switching).<br/>
     /// - Omit `language` → defaults to `en + hi` (mixed Indian + Western English coverage, auto-detected from input text).<br/>
@@ -34,7 +30,7 @@ namespace SmallestAI
     public enum TtsRequestLanguage
     {
         /// <summary>
-        /// Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam
+        /// Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Indonesian (`id`), Malay (`ms`), Vietnamese (`vi`), Turkish (`tr`), Arabic (`ar`)
         /// </summary>
         Ar,
         /// <summary>
@@ -50,7 +46,7 @@ namespace SmallestAI
         /// </summary>
         De,
         /// <summary>
-        /// Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam
+        /// English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian, Greek (`el`), Finnish (`fi`), Norwegian (`no`)
         /// </summary>
         El,
         /// <summary>
@@ -62,7 +58,7 @@ namespace SmallestAI
         /// </summary>
         Es,
         /// <summary>
-        /// base 10 plus Greek (`el`), Finnish (`fi`), Norwegian (`no`)
+        /// English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian, Greek (`el`), Finnish (`fi`), Norwegian (`no`)
         /// </summary>
         Fi,
         /// <summary>
@@ -74,7 +70,7 @@ namespace SmallestAI
         /// </summary>
         Gu,
         /// <summary>
-        /// Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam
+        /// Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Indonesian (`id`), Malay (`ms`), Vietnamese (`vi`), Turkish (`tr`), Arabic (`ar`)
         /// </summary>
         Hi,
         /// <summary>
@@ -86,7 +82,7 @@ namespace SmallestAI
         /// </summary>
         It,
         /// <summary>
-        /// Hindi, Marathi, Gujarati, Punjabi, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam
+        /// Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Indonesian (`id`), Malay (`ms`), Vietnamese (`vi`), Turkish (`tr`), Arabic (`ar`)
         /// </summary>
         Ja,
         /// <summary>
@@ -114,7 +110,7 @@ namespace SmallestAI
         /// </summary>
         Nl,
         /// <summary>
-        /// base 10 plus Greek (`el`), Finnish (`fi`), Norwegian (`no`)
+        /// English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian, Greek (`el`), Finnish (`fi`), Norwegian (`no`)
         /// </summary>
         No,
         /// <summary>
@@ -122,11 +118,11 @@ namespace SmallestAI
         /// </summary>
         Or,
         /// <summary>
-        /// English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian
+        /// English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian, Greek (`el`), Finnish (`fi`), Norwegian (`no`)
         /// </summary>
         Pa,
         /// <summary>
-        /// base 10 plus Greek (`el`), Finnish (`fi`), Norwegian (`no`)
+        ///
         /// </summary>
         Pl,
         /// <summary>
@@ -142,7 +138,7 @@ namespace SmallestAI
         /// </summary>
         Sv,
         /// <summary>
-        /// English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian
+        /// English, Spanish, French, German, Italian, Dutch, Swedish, Portuguese, Polish, Russian, Greek (`el`), Finnish (`fi`), Norwegian (`no`)
         /// </summary>
         Ta,
         /// <summary>

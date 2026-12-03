@@ -4,7 +4,7 @@
 namespace SmallestAI
 {
     /// <summary>
-    /// Default Value: lightning-v3.1
+    /// Default Value: lightning-v3.1-pro
     /// </summary>
     public enum WavesV1ModelGetVoicesGetParametersModel
     {

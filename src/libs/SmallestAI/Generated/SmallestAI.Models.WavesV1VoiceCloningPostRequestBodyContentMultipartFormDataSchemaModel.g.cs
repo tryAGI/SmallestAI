@@ -4,7 +4,7 @@
 namespace SmallestAI
 {
     /// <summary>
-    /// Voice cloning model. Defaults to `lightning-v3.1`, which retires on Nov 30, 2026, and clones made on it stop working then.<br/>
+    /// Voice cloning model. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026, and clones made on it no longer work.<br/>
     /// Pass `lightning-v3.1-pro` to clone onto the premium Pro pool.<br/>
     /// `lightning-v2` is accepted by the schema for historical<br/>
     /// reasons but is deprecated: the server returns 400 with<br/>

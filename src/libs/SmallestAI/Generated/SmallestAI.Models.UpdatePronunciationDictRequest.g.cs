@@ -16,7 +16,7 @@ namespace SmallestAI
         public required string Id { get; set; }
 
         /// <summary>
-        /// Updated list of word-pronunciation pairs
+        /// The full list of word-pronunciation pairs. It replaces every word in the dictionary.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("items")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -35,7 +35,7 @@ namespace SmallestAI
         /// ID of the pronunciation dictionary to update
         /// </param>
         /// <param name="items">
-        /// Updated list of word-pronunciation pairs
+        /// The full list of word-pronunciation pairs. It replaces every word in the dictionary.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

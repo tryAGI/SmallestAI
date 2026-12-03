@@ -9,19 +9,17 @@ namespace SmallestAI
     /// reference audio. The TTS request's `language` should also<br/>
     /// match this code; setting it now avoids silent language<br/>
     /// mismatches at inference time.<br/>
-    /// Accepted codes depend on `model`:<br/>
-    /// - `lightning-v3.1`: `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.<br/>
-    /// - `lightning-v3.1-pro`: the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.<br/>
+    /// Accepted codes on `lightning-v3.1-pro`: `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.<br/>
     /// A code the model doesn't support returns 400 `Invalid language. Supported: ...` with that model's list.
     /// </summary>
     public enum WavesV1VoiceCloningPostRequestBodyContentMultipartFormDataSchemaLanguage
     {
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Ar,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Bn,
         /// <summary>
@@ -29,7 +27,7 @@ namespace SmallestAI
         /// </summary>
         De,
         /// <summary>
-        ///
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         El,
         /// <summary>
@@ -37,15 +35,15 @@ namespace SmallestAI
         /// </summary>
         En,
         /// <summary>
-        ///
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Es,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Fi,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Fr,
         /// <summary>
@@ -57,11 +55,11 @@ namespace SmallestAI
         /// </summary>
         He,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Hi,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Id,
         /// <summary>
@@ -69,67 +67,67 @@ namespace SmallestAI
         /// </summary>
         It,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Ja,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Kn,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Ko,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Ml,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Mr,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Ms,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Nl,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         No,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Or,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Pa,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Pl,
         /// <summary>
-        ///
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Pt,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Ru,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Sv,
         /// <summary>
-        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `he`, `sv`, `ml`, `te`, `pt`, `pa`, `or`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Ta,
         /// <summary>
-        ///
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Te,
         /// <summary>
@@ -137,11 +135,11 @@ namespace SmallestAI
         /// </summary>
         Tr,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Vi,
         /// <summary>
-        /// the same codes except `he`, plus `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
+        /// `en`, `hi`, `mr`, `kn`, `ta`, `bn`, `gu`, `de`, `fr`, `es`, `it`, `pl`, `nl`, `ru`, `ar`, `sv`, `ml`, `te`, `pt`, `pa`, `or`, `el`, `fi`, `no`, `zh`, `id`, `ja`, `ko`, `ms`, `tr`, `vi`.
         /// </summary>
         Zh,
     }

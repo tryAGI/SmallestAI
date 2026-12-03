@@ -65,9 +65,9 @@ namespace SmallestAI
         public global::SmallestAI.WavesV1VoiceCloningGetResponsesContentApplicationJsonSchemaDataItemsCloningType? CloningType { get; set; }
 
         /// <summary>
-        /// Models this clone is compatible with. `lightning-v3.1`<br/>
-        /// is the current default. Older entries may list<br/>
-        /// `lightning-large`.
+        /// Models this clone is compatible with. New clones<br/>
+        /// made with `model=lightning-v3.1-pro` list `lightning-v3.1-pro`.<br/>
+        /// Older entries may list `lightning-v3.1` or `lightning-large`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("modelIds")]
         public global::System.Collections.Generic.IList<string>? ModelIds { get; set; }
@@ -97,9 +97,9 @@ namespace SmallestAI
         /// <param name="status"></param>
         /// <param name="cloningType"></param>
         /// <param name="modelIds">
-        /// Models this clone is compatible with. `lightning-v3.1`<br/>
-        /// is the current default. Older entries may list<br/>
-        /// `lightning-large`.
+        /// Models this clone is compatible with. New clones<br/>
+        /// made with `model=lightning-v3.1-pro` list `lightning-v3.1-pro`.<br/>
+        /// Older entries may list `lightning-v3.1` or `lightning-large`.
         /// </param>
         /// <param name="createdAt"></param>
 #if NET7_0_OR_GREATER

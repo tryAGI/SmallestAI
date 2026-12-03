@@ -19,10 +19,6 @@ namespace SmallestAI
 
             typeof(global::SmallestAI.JsonConverters.ValidationErrorResponseStatusNullableJsonConverter),
 
-            typeof(global::SmallestAI.JsonConverters.WavesV1TtsPostParametersAcceptJsonConverter),
-
-            typeof(global::SmallestAI.JsonConverters.WavesV1TtsPostParametersAcceptNullableJsonConverter),
-
             typeof(global::SmallestAI.JsonConverters.WavesV1TtsPostParametersXExpireContentJsonConverter),
 
             typeof(global::SmallestAI.JsonConverters.WavesV1TtsPostParametersXExpireContentNullableJsonConverter),
@@ -189,7 +185,6 @@ namespace SmallestAI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ValidationErrorResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::SmallestAI.ValidationErrorResponseErrorsItems>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.SimpleErrorResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1TtsPostParametersAccept), TypeInfoPropertyName = "WavesV1TtsPostParametersAccept2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1TtsPostParametersXExpireContent), TypeInfoPropertyName = "WavesV1TtsPostParametersXExpireContent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TtsRequestModel), TypeInfoPropertyName = "TtsRequestModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TtsRequestSampleRate), TypeInfoPropertyName = "TtsRequestSampleRate2")]

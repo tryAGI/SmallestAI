@@ -5,9 +5,9 @@ namespace SmallestAI
 {
     /// <summary>
     /// TTS model to route the request to. Controls which model pool serves<br/>
-    /// this synthesis. If you omit `model`, it's picked from the voice: Pro catalog voices use `lightning_v3.1_pro`, all others `lightning_v3.1`.<br/>
-    /// - `lightning_v3.1`: standard Lightning v3.1. Retiring on Nov<br/>
-    ///   30, 2026; use `lightning_v3.1_pro`.<br/>
+    /// this synthesis. If you omit `model`, `lightning_v3.1_pro` serves the request.<br/>
+    /// - `lightning_v3.1`: standard Lightning v3.1. Retired on Nov<br/>
+    ///   30, 2026; served by `lightning_v3.1_pro`.<br/>
     /// - `lightning_v3.1_pro` — Lightning v3.1 Pro pool. Improved audio<br/>
     ///   quality and naturalness, with a curated voice catalog. See the<br/>
     ///   [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro)<br/>
@@ -18,17 +18,17 @@ namespace SmallestAI
     ///   for these three languages only; all other languages are<br/>
     ///   unchanged. `lightning_v3.1_pro_10_26` remains available until<br/>
     ///   2026-12-28. See [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
-    /// Same concurrency and latency profile across all three. Other request<br/>
+    /// Same concurrency and latency profile across both Pro values. Other request<br/>
     /// parameters behave identically.
     /// </summary>
     public enum TtsRequestModel
     {
         /// <summary>
-        /// Pro catalog voices use `lightning_v3.1_pro`, all others `lightning_v3.1`.
+        /// standard Lightning v3.1. Retired on Nov
         /// </summary>
         LightningV31,
         /// <summary>
-        /// Pro catalog voices use `lightning_v3.1_pro`, all others `lightning_v3.1`.
+        ///
         /// </summary>
         LightningV31Pro,
         /// <summary>
