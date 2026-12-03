@@ -16,7 +16,6 @@ namespace SmallestAI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1TtsPostParametersAccept), TypeInfoPropertyName = "WavesV1TtsPostParametersAccept2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1TtsPostParametersXExpireContent), TypeInfoPropertyName = "WavesV1TtsPostParametersXExpireContent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TtsRequestModel), TypeInfoPropertyName = "TtsRequestModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TtsRequestSampleRate), TypeInfoPropertyName = "TtsRequestSampleRate2")]
@@ -32,7 +31,6 @@ namespace SmallestAI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TtsError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1TtsLivePostParametersXExpireContent), TypeInfoPropertyName = "WavesV1TtsLivePostParametersXExpireContent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(byte[]))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1TtsPostParametersAccept?), TypeInfoPropertyName = "NullableWavesV1TtsPostParametersAccept2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1TtsPostParametersXExpireContent?), TypeInfoPropertyName = "NullableWavesV1TtsPostParametersXExpireContent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TtsRequestModel?), TypeInfoPropertyName = "NullableTtsRequestModel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TtsRequestSampleRate?), TypeInfoPropertyName = "NullableTtsRequestSampleRate2")]
@@ -114,11 +112,7 @@ namespace SmallestAI
             public override bool CanConvert(global::System.Type typeToConvert)
             {
                 return
-                    typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersAccept)
-
-                    || typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersAccept?)
-
-                    || typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersXExpireContent)
+                    typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersXExpireContent)
 
                     || typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersXExpireContent?)
 
@@ -159,16 +153,6 @@ namespace SmallestAI
                 global::System.Type typeToConvert,
                 global::System.Text.Json.JsonSerializerOptions options)
             {
-                if (typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersAccept))
-                {
-                    return new global::SmallestAI.JsonConverters.WavesV1TtsPostParametersAcceptJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersAccept?))
-                {
-                    return new global::SmallestAI.JsonConverters.WavesV1TtsPostParametersAcceptNullableJsonConverter();
-                }
-
                 if (typeToConvert == typeof(global::SmallestAI.WavesV1TtsPostParametersXExpireContent))
                 {
                     return new global::SmallestAI.JsonConverters.WavesV1TtsPostParametersXExpireContentJsonConverter();

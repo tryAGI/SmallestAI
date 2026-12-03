@@ -6,7 +6,7 @@ namespace SmallestAI
     {
         /// <summary>
         /// Update<br/>
-        /// Update an existing pronunciation dictionary for the authenticated user
+        /// Replace the words in an existing pronunciation dictionary for the authenticated user. The `items` you send replace every word in the dictionary; any word you leave out is removed.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -19,7 +19,7 @@ namespace SmallestAI
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update<br/>
-        /// Update an existing pronunciation dictionary for the authenticated user
+        /// Replace the words in an existing pronunciation dictionary for the authenticated user. The `items` you send replace every word in the dictionary; any word you leave out is removed.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -32,13 +32,13 @@ namespace SmallestAI
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update<br/>
-        /// Update an existing pronunciation dictionary for the authenticated user
+        /// Replace the words in an existing pronunciation dictionary for the authenticated user. The `items` you send replace every word in the dictionary; any word you leave out is removed.
         /// </summary>
         /// <param name="id">
         /// ID of the pronunciation dictionary to update
         /// </param>
         /// <param name="items">
-        /// Updated list of word-pronunciation pairs
+        /// The full list of word-pronunciation pairs. It replaces every word in the dictionary.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>

@@ -14,9 +14,7 @@ namespace SmallestAI
         /// requests must use the header.<br/>
         /// A token works any number of times until it expires. It is accepted only on<br/>
         /// TTS, STT and speech-to-speech inference routes: `POST /waves/v1/stt/`, `WSS /waves/v1/stt/live`,<br/>
-        /// `POST /waves/v1/tts`, `POST /waves/v1/tts/live`, `WSS /waves/v1/tts/live`, the<br/>
-        /// dedicated Lightning v3.1 routes (`POST /waves/v1/lightning-v3.1/get_speech`,<br/>
-        /// `POST /waves/v1/lightning-v3.1/stream`, `WSS /waves/v1/lightning-v3.1/get_speech/stream`),<br/>
+        /// `POST /waves/v1/tts`, `POST /waves/v1/tts/live`, `WSS /waves/v1/tts/live`,<br/>
         /// `WSS /waves/v1/s2s`, and the voice-listing routes (public catalog, no cloned<br/>
         /// voices). Treat any route not listed as unavailable to tokens. This endpoint,<br/>
         /// `POST /waves/v1/pulse/get_text`, voice cloning, pronunciation dictionaries,<br/>
@@ -54,9 +52,7 @@ namespace SmallestAI
         /// requests must use the header.<br/>
         /// A token works any number of times until it expires. It is accepted only on<br/>
         /// TTS, STT and speech-to-speech inference routes: `POST /waves/v1/stt/`, `WSS /waves/v1/stt/live`,<br/>
-        /// `POST /waves/v1/tts`, `POST /waves/v1/tts/live`, `WSS /waves/v1/tts/live`, the<br/>
-        /// dedicated Lightning v3.1 routes (`POST /waves/v1/lightning-v3.1/get_speech`,<br/>
-        /// `POST /waves/v1/lightning-v3.1/stream`, `WSS /waves/v1/lightning-v3.1/get_speech/stream`),<br/>
+        /// `POST /waves/v1/tts`, `POST /waves/v1/tts/live`, `WSS /waves/v1/tts/live`,<br/>
         /// `WSS /waves/v1/s2s`, and the voice-listing routes (public catalog, no cloned<br/>
         /// voices). Treat any route not listed as unavailable to tokens. This endpoint,<br/>
         /// `POST /waves/v1/pulse/get_text`, voice cloning, pronunciation dictionaries,<br/>
@@ -94,9 +90,7 @@ namespace SmallestAI
         /// requests must use the header.<br/>
         /// A token works any number of times until it expires. It is accepted only on<br/>
         /// TTS, STT and speech-to-speech inference routes: `POST /waves/v1/stt/`, `WSS /waves/v1/stt/live`,<br/>
-        /// `POST /waves/v1/tts`, `POST /waves/v1/tts/live`, `WSS /waves/v1/tts/live`, the<br/>
-        /// dedicated Lightning v3.1 routes (`POST /waves/v1/lightning-v3.1/get_speech`,<br/>
-        /// `POST /waves/v1/lightning-v3.1/stream`, `WSS /waves/v1/lightning-v3.1/get_speech/stream`),<br/>
+        /// `POST /waves/v1/tts`, `POST /waves/v1/tts/live`, `WSS /waves/v1/tts/live`,<br/>
         /// `WSS /waves/v1/s2s`, and the voice-listing routes (public catalog, no cloned<br/>
         /// voices). Treat any route not listed as unavailable to tokens. This endpoint,<br/>
         /// `POST /waves/v1/pulse/get_text`, voice cloning, pronunciation dictionaries,<br/>
