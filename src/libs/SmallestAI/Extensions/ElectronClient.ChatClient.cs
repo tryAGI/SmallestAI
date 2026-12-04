@@ -202,8 +202,10 @@ public sealed partial class ElectronClient : Meai.IChatClient
         {
             null => request.ResponseFormat,
             Meai.ChatResponseFormatText => new ChatCompletionRequestResponseFormat { Type = ChatCompletionRequestResponseFormatType.Text },
-            Meai.ChatResponseFormatJson { Schema: null } => new ChatCompletionRequestResponseFormat { Type = ChatCompletionRequestResponseFormatType.JsonObject },
-            _ => throw new NotSupportedException("Electron supports text and json_object response formats, not a JSON schema."),
+            // Electron has no json_schema mode. JSON mode still guarantees a JSON object; describe
+            // the schema in the prompt when its shape matters.
+            Meai.ChatResponseFormatJson => new ChatCompletionRequestResponseFormat { Type = ChatCompletionRequestResponseFormatType.JsonObject },
+            _ => throw new NotSupportedException($"Unsupported response format {options.ResponseFormat.GetType().Name}."),
         };
 
         if (options.ConversationId is not null)

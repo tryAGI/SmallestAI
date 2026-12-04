@@ -75,7 +75,11 @@ public class ElectronChatClientTests
             new ChatMessage(ChatRole.User, "Weather in Dubai?"),
             new ChatMessage(ChatRole.Assistant, [new FunctionCallContent("call_1", "get_weather", new Dictionary<string, object?> { ["city"] = "Dubai" })]),
             new ChatMessage(ChatRole.Tool, [new FunctionResultContent("call_1", "sunny")]),
-        ], new ChatOptions { ModelId = ElectronClient.Electron20ModelId });
+        ], new ChatOptions
+        {
+            ModelId = ElectronClient.Electron20ModelId,
+            ResponseFormat = ChatResponseFormat.ForJsonSchema(JsonDocument.Parse("{\"type\":\"object\"}").RootElement, "answer"),
+        });
 
         response.Text.Should().Be("It is sunny.");
         response.FinishReason.Should().Be(ChatFinishReason.Stop);
@@ -85,6 +89,7 @@ public class ElectronChatClientTests
         using var body = JsonDocument.Parse(handler.RequestBody!);
         var root = body.RootElement;
         root.GetProperty("model").GetString().Should().Be("electron-2.0");
+        root.GetProperty("response_format").GetProperty("type").GetString().Should().Be("json_object");
         var messages = root.GetProperty("messages");
         messages[1].GetProperty("tool_calls")[0].GetProperty("function").GetProperty("arguments").GetString()
             .Should().Be("{\"city\":\"Dubai\"}");
