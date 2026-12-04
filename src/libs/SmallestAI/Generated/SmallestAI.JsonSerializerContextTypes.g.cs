@@ -506,15 +506,43 @@ namespace SmallestAI
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.CreateVoiceCloneRequest? Type117 { get; set; }
+        public global::SmallestAI.ChatCompletionChunkDeltaToolCallFunction? Type117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public byte[]? Type118 { get; set; }
+        public global::SmallestAI.ChatCompletionChunkDeltaToolCall? Type118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::SmallestAI.PronunciationDict>? Type119 { get; set; }
+        public global::SmallestAI.ChatCompletionChunkDelta? Type119 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::SmallestAI.ChatCompletionChunkDeltaToolCall>? Type120 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.ChatCompletionChunkChoice? Type121 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.ChatCompletionChunk? Type122 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::SmallestAI.ChatCompletionChunkChoice>? Type123 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.CreateVoiceCloneRequest? Type124 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public byte[]? Type125 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::SmallestAI.PronunciationDict>? Type126 { get; set; }
 
         /// <summary>
         ///
@@ -579,6 +607,14 @@ namespace SmallestAI
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::SmallestAI.PronunciationDict>? ListType15 { get; set; }
+        public global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkDeltaToolCall>? ListType15 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkChoice>? ListType16 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::SmallestAI.PronunciationDict>? ListType17 { get; set; }
     }
 }

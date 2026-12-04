@@ -26,7 +26,8 @@ python3 scripts/select-fern-openapi.py \
   --required-path /waves/v1/tts/live \
   --required-path /waves/v1/stt/ \
   --required-path /waves/v1/pronunciation-dicts \
-  --required-path /waves/v1/voice-cloning
+  --required-path /waves/v1/voice-cloning \
+  --required-path /waves/v1/chat/completions
 
 # Fix 1: `POST /waves/v1/stt/` accepts audio either as raw bytes
 #        (`application/octet-stream`) or, for `?model=pulse`, as
@@ -49,6 +50,63 @@ yq -i -o json '
   } |
   .paths."/waves/v1/stt/".post.requestBody.content."application/json".schema = {
     "$ref": "#/components/schemas/TranscriptionUrlRequest"
+  }
+' openapi.yaml
+
+# Fix 2: `POST /waves/v1/chat/completions` (Electron) streams `chat.completion.chunk`
+#        Server-Sent Events when `stream: true`, terminated by `data: [DONE]`. The
+#        operation description says so, but upstream declares only the
+#        `application/json` response, so AutoSDK emits no streaming method and voice
+#        agents — the reason Electron exists — would have to wait for the whole
+#        answer. Declaring the SSE variant makes AutoSDK emit `CompleteAsStreamAsync`;
+#        the chunk schemas mirror the OpenAI wire format Electron documents.
+yq -i -o json '
+  .components.schemas.ChatCompletionChunkDeltaToolCallFunction = {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string" },
+      "arguments": { "type": "string", "description": "A fragment of the JSON arguments; concatenate fragments that share `index`." }
+    }
+  } |
+  .components.schemas.ChatCompletionChunkDeltaToolCall = {
+    "type": "object",
+    "properties": {
+      "index": { "type": "integer" },
+      "id": { "type": "string" },
+      "type": { "type": "string" },
+      "function": { "$ref": "#/components/schemas/ChatCompletionChunkDeltaToolCallFunction" }
+    }
+  } |
+  .components.schemas.ChatCompletionChunkDelta = {
+    "type": "object",
+    "properties": {
+      "role": { "type": "string" },
+      "content": { "type": ["string", "null"] },
+      "tool_calls": { "type": "array", "items": { "$ref": "#/components/schemas/ChatCompletionChunkDeltaToolCall" } }
+    }
+  } |
+  .components.schemas.ChatCompletionChunkChoice = {
+    "type": "object",
+    "properties": {
+      "index": { "type": "integer" },
+      "delta": { "$ref": "#/components/schemas/ChatCompletionChunkDelta" },
+      "finish_reason": { "type": ["string", "null"] }
+    }
+  } |
+  .components.schemas.ChatCompletionChunk = {
+    "type": "object",
+    "description": "One `chat.completion.chunk` Server-Sent Event of a streaming Electron completion.",
+    "properties": {
+      "id": { "type": "string" },
+      "object": { "type": "string" },
+      "created": { "type": "integer" },
+      "model": { "type": "string" },
+      "choices": { "type": "array", "items": { "$ref": "#/components/schemas/ChatCompletionChunkChoice" } },
+      "usage": { "$ref": "#/components/schemas/Usage" }
+    }
+  } |
+  .paths."/waves/v1/chat/completions".post.responses."200".content."text/event-stream" = {
+    "schema": { "$ref": "#/components/schemas/ChatCompletionChunk" }
   }
 ' openapi.yaml
 

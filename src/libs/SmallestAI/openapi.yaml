@@ -1043,6 +1043,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/ChatCompletion"
                 }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCompletionChunk"
+                }
               }
             }
           },
@@ -2908,6 +2913,99 @@
             "type": "string",
             "format": "uri",
             "description": "Publicly reachable URL of the audio file to transcribe. Supported by `?model=pulse` only."
+          }
+        }
+      },
+      "ChatCompletionChunkDeltaToolCallFunction": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "arguments": {
+            "type": "string",
+            "description": "A fragment of the JSON arguments; concatenate fragments that share `index`."
+          }
+        }
+      },
+      "ChatCompletionChunkDeltaToolCall": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "function": {
+            "$ref": "#/components/schemas/ChatCompletionChunkDeltaToolCallFunction"
+          }
+        }
+      },
+      "ChatCompletionChunkDelta": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool_calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatCompletionChunkDeltaToolCall"
+            }
+          }
+        }
+      },
+      "ChatCompletionChunkChoice": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "delta": {
+            "$ref": "#/components/schemas/ChatCompletionChunkDelta"
+          },
+          "finish_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ChatCompletionChunk": {
+        "type": "object",
+        "description": "One `chat.completion.chunk` Server-Sent Event of a streaming Electron completion.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string"
+          },
+          "created": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatCompletionChunkChoice"
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
           }
         }
       }

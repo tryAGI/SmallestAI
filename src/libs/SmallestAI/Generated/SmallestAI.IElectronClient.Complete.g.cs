@@ -285,11 +285,6 @@ namespace SmallestAI
         /// Maximum output tokens. Combined input + output context ceiling<br/>
         /// is 49,152.
         /// </param>
-        /// <param name="stream">
-        /// When true, response is `text/event-stream`. See the<br/>
-        /// [Streaming guide](/models/llm/streaming).<br/>
-        /// Default Value: false
-        /// </param>
         /// <param name="streamOptions"></param>
         /// <param name="tools">
         /// Tool / function calling definitions. Forwarded verbatim to the<br/>
@@ -339,7 +334,6 @@ namespace SmallestAI
             double? temperature = default,
             double? topP = default,
             int? maxTokens = default,
-            bool? stream = default,
             global::SmallestAI.ChatCompletionRequestStreamOptions? streamOptions = default,
             global::System.Collections.Generic.IList<object>? tools = default,
             global::SmallestAI.ChatCompletionRequestToolChoice? toolChoice = default,

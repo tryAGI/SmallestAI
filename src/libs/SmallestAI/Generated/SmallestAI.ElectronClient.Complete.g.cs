@@ -237,6 +237,28 @@ namespace SmallestAI
         {
             request = request ?? throw new global::System.ArgumentNullException(nameof(request));
 
+            request = new global::SmallestAI.ChatCompletionRequest
+            {
+                Model = request.Model,
+                Messages = request.Messages,
+                Temperature = request.Temperature,
+                TopP = request.TopP,
+                MaxTokens = request.MaxTokens,
+                Stream = false,
+                StreamOptions = request.StreamOptions,
+                Tools = request.Tools,
+                ToolChoice = request.ToolChoice,
+                ResponseFormat = request.ResponseFormat,
+                Stop = request.Stop,
+                Seed = request.Seed,
+                LogitBias = request.LogitBias,
+                Logprobs = request.Logprobs,
+                TopLogprobs = request.TopLogprobs,
+                PresencePenalty = request.PresencePenalty,
+                FrequencyPenalty = request.FrequencyPenalty,
+                User = request.User,
+                PromptCacheKey = request.PromptCacheKey,
+            };
             PrepareArguments(
                 client: HttpClient);
             PrepareCompleteArguments(
@@ -282,6 +304,10 @@ namespace SmallestAI
                 __httpRequest.Version = global::System.Net.HttpVersion.Version11;
                 __httpRequest.VersionPolicy = global::System.Net.Http.HttpVersionPolicy.RequestVersionOrHigher;
 #endif
+
+                __httpRequest.Headers.TryAddWithoutValidation(
+                    "Accept",
+                    "application/json");
 
             foreach (var __authorization in __authorizations)
             {
@@ -958,11 +984,6 @@ namespace SmallestAI
         /// Maximum output tokens. Combined input + output context ceiling<br/>
         /// is 49,152.
         /// </param>
-        /// <param name="stream">
-        /// When true, response is `text/event-stream`. See the<br/>
-        /// [Streaming guide](/models/llm/streaming).<br/>
-        /// Default Value: false
-        /// </param>
         /// <param name="streamOptions"></param>
         /// <param name="tools">
         /// Tool / function calling definitions. Forwarded verbatim to the<br/>
@@ -1012,7 +1033,6 @@ namespace SmallestAI
             double? temperature = default,
             double? topP = default,
             int? maxTokens = default,
-            bool? stream = default,
             global::SmallestAI.ChatCompletionRequestStreamOptions? streamOptions = default,
             global::System.Collections.Generic.IList<object>? tools = default,
             global::SmallestAI.ChatCompletionRequestToolChoice? toolChoice = default,
@@ -1036,7 +1056,7 @@ namespace SmallestAI
                 Temperature = temperature,
                 TopP = topP,
                 MaxTokens = maxTokens,
-                Stream = stream,
+                Stream = false,
                 StreamOptions = streamOptions,
                 Tools = tools,
                 ToolChoice = toolChoice,

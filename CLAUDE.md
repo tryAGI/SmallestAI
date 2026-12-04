@@ -3,7 +3,8 @@
 ## Overview
 
 Auto-generated C# SDK for [Smallest AI](https://smallest.ai/) — **Lightning** text-to-speech and
-**Pulse** speech-to-text, plus voice cloning and pronunciation dictionaries. Covers both the REST
+**Pulse** speech-to-text, **Electron** chat (an OpenAI-compatible LLM for voice agents), plus voice
+cloning and pronunciation dictionaries. Covers both the REST
 API (OpenAPI) and both WebSocket channels (AsyncAPI).
 
 ## Build & Test
@@ -38,6 +39,8 @@ SDK needs **no** hand-written auth hook.
 - `src/libs/SmallestAI/Extensions/SmallestAIClient.SpeechToTextClient.cs` — MEAI `ISpeechToTextClient`
 - `src/libs/SmallestAI/Extensions/SmallestAISpeechToTextPropertyNames.cs` — `AdditionalProperties` keys
 - `src/libs/SmallestAI/Extensions/SmallestAIRealtimeClient.Convenience.cs` — realtime helpers
+- `src/libs/SmallestAI/Extensions/ElectronClient.ChatClient.cs` — MEAI `IChatClient` over Electron
+- `src/tests/IntegrationTests/Tests.ElectronChatClient.cs` — keyless adapter tests (canned JSON/SSE)
 - `src/tests/IntegrationTests/Tests.Audio.cs` — builds the two-speaker fixture at test time
 - `src/tests/IntegrationTests/Examples/` — example tests, and the single source for `docs/examples/`
 
@@ -84,7 +87,11 @@ Constraints worth remembering:
 
 ## MEAI Integration
 
-- **Interface:** `ISpeechToTextClient` (both `GetTextAsync` and `GetStreamingTextAsync`).
+- **Interfaces:** `ISpeechToTextClient` on `SmallestAIClient` (both `GetTextAsync` and
+  `GetStreamingTextAsync`), and `IChatClient` on `ElectronClient` (`client.Electron`).
+- **Electron regions:** `electron-2.0` is served by `ElectronClient.IndiaBaseUrl`
+  (`https://api.india.smallest.ai/`) only; the default host answers `400` for it. `electron` works
+  on the default host. The model is a spec enum, so an unknown `ModelId` throws before any request.
 - **Namespace conflict: yes.** The generated `SmallestAI.ISpeechToTextClient` sub-client interface
   collides by simple name with `Microsoft.Extensions.AI.ISpeechToTextClient`. Inside the
   `SmallestAI` namespace, alias it: `using Meai = Microsoft.Extensions.AI;`.
@@ -111,6 +118,11 @@ as two-member enums — **alphabetically, `False` first**. `ToWireFlag<TEnum>` t
    `Content-Type: application/json` with `{"url": ...}` in the operation description but declares
    only `application/octet-stream`, so the flow was unreachable. The patch yields
    `TranscribeWithJsonAsync` (including a convenience `string url` overload).
+3. **Electron SSE response** on `/waves/v1/chat/completions`. Upstream describes `stream: true`
+   (`chat.completion.chunk` events, `data: [DONE]`) but declares only `application/json`, so no
+   streaming method was generated — useless for voice, Electron's whole point. The patch adds
+   `ChatCompletionChunk*` schemas and a `text/event-stream` response, which yields
+   `CompleteAsStreamAsync`. `--required-path /waves/v1/chat/completions` guards the selector too.
 
 The `yq` step also pretty-prints the spec, so auto-update diffs are reviewable rather than one
 74 KB line.
