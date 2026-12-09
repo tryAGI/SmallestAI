@@ -409,10 +409,10 @@ namespace SmallestAI
         ///   for supported voice IDs.<br/>
         /// - `lightning_v3.1_pro_10_26` — [preview] New Lightning v3.1 Pro<br/>
         ///   checkpoint for English, Spanish and Hindi. Accepts every Pro<br/>
-        ///   voice. On 2026-11-28, it becomes the stable `lightning_v3.1_pro`<br/>
+        ///   voice. On 2026-12-31, it becomes the stable `lightning_v3.1_pro`<br/>
         ///   for these three languages only; all other languages are<br/>
         ///   unchanged. `lightning_v3.1_pro_10_26` remains available until<br/>
-        ///   2026-12-28. See [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
+        ///   2026-12-31. See [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
         /// Same concurrency and latency profile across both Pro values. Other request<br/>
         /// parameters behave identically.
         /// </param>
