@@ -624,7 +624,7 @@ namespace SmallestAI
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Invalid query parameters, empty audio, a language the model does not support, or a language not enabled in this region.
+                            // Invalid query parameters (including a `webhook_url` that isn't a public `http` or `https` address), empty audio, an audio `url` that couldn't be downloaded, a language the model doesn't support, or a language not enabled in this region.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
