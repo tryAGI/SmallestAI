@@ -5,7 +5,7 @@
 namespace SmallestAI
 {
     /// <summary>
-    /// Validation detail. On query-parameter failures, an array of entries with the parameter `path` and a `message`. On request-body failures, a string.
+    /// Validation detail. For a query-parameter error, a list of entries, each with `code`, `message` and `path`. For a request-body error, a string.
     /// </summary>
     public readonly partial struct SttErrorResponseErrors : global::System.IEquatable<SttErrorResponseErrors>
     {

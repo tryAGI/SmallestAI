@@ -74,7 +74,7 @@ namespace SmallestAI
         public string? RequestId { get; set; }
 
         /// <summary>
-        /// Validation detail. On query-parameter failures, an array of entries with the parameter `path` and a `message`. On request-body failures, a string.
+        /// Validation detail. For a query-parameter error, a list of entries, each with `code`, `message` and `path`. For a request-body error, a string.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("errors")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::SmallestAI.JsonConverters.SttErrorResponseErrorsJsonConverter))]
@@ -120,7 +120,7 @@ namespace SmallestAI
         /// Correlation ID for support
         /// </param>
         /// <param name="errors">
-        /// Validation detail. On query-parameter failures, an array of entries with the parameter `path` and a `message`. On request-body failures, a string.
+        /// Validation detail. For a query-parameter error, a list of entries, each with `code`, `message` and `path`. For a request-body error, a string.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

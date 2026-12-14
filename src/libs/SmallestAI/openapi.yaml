@@ -826,7 +826,7 @@
           {
             "name": "webhook_url",
             "in": "query",
-            "description": "If set, the response is `200` with `{\"status\": \"processing\", \"request_id\": \"...\"}` immediately, and the full transcription is delivered to this URL when ready. Use for long files where you do not want to hold an HTTP connection open. Works with both `pulse` and `pulse-pro`. With `pulse-pro`, audio in this mode is capped at 50 MB, whether uploaded or fetched from a URL; larger audio returns `413`.\n",
+            "description": "If set, the response is `200` with `{\"status\": \"processing\", \"request_id\": \"...\"}` immediately, and the full transcription is delivered to this URL when ready. Use for long files where you do not want to hold an HTTP connection open. Works with both `pulse` and `pulse-pro`. With `pulse-pro`, audio in this mode is capped at 50 MB, whether uploaded or fetched from a URL; larger audio returns `413`.\n\nMust be a public `http` or `https` address. Otherwise the request returns `400` with `Invalid query parameters` and one of these messages:\n\n- `localhost` or another local host name: `URL must use a public host`\n- A private, loopback or link-local IP address, such as `10.0.0.5` or `127.0.0.1`: `URL must not target a private or reserved address`\n- A scheme other than `http` or `https`, such as `ftp://`: `URL must use HTTP or HTTPS`\n\nIf the host name resolves to a private IP address, the request is accepted but no webhook arrives. The delivery fails once, is not retried, and appears in `GET /waves/v1/analytics/webhooks/logs`.\n",
             "required": false,
             "schema": {
               "type": "string",
@@ -914,7 +914,7 @@
             }
           },
           "400": {
-            "description": "Invalid query parameters, empty audio, a language the model does not support, or a language not enabled in this region.",
+            "description": "Invalid query parameters (including a `webhook_url` that isn't a public `http` or `https` address), empty audio, an audio `url` that couldn't be downloaded, a language the model doesn't support, or a language not enabled in this region.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2395,7 +2395,23 @@
       },
       "SttErrorResponseErrorsOneOf0Items": {
         "type": "object",
-        "properties": {},
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Validation code, for example `custom` or `invalid_string`."
+          },
+          "message": {
+            "type": "string",
+            "description": "What is wrong with the parameter, for example `URL must not target a private or reserved address`."
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The parameter that failed, for example `[\"webhook_url\"]`."
+          }
+        },
         "title": "SttErrorResponseErrorsOneOf0Items"
       },
       "SttErrorResponseErrors0": {
@@ -2414,7 +2430,7 @@
             "type": "string"
           }
         ],
-        "description": "Validation detail. On query-parameter failures, an array of entries with the parameter `path` and a `message`. On request-body failures, a string.",
+        "description": "Validation detail. For a query-parameter error, a list of entries, each with `code`, `message` and `path`. For a request-body error, a string.",
         "title": "SttErrorResponseErrors"
       },
       "SttErrorResponse": {
@@ -2463,7 +2479,7 @@
           },
           "errors": {
             "$ref": "#/components/schemas/SttErrorResponseErrors",
-            "description": "Validation detail. On query-parameter failures, an array of entries with the parameter `path` and a `message`. On request-body failures, a string."
+            "description": "Validation detail. For a query-parameter error, a list of entries, each with `code`, `message` and `path`. For a request-body error, a string."
           }
         },
         "description": "Error body returned by `POST /waves/v1/stt/`. The shape depends on where the request fails:\n\n- A request with no `Authorization` header returns `{ \"message\": \"Unauthorized: No tokens provided\" }`.\n- Other authentication errors, and plan, credit, and rate-limit errors, return `{ \"error\": \"<message>\" }`.\n- Request validation and transcription errors return `{ \"status\": \"error\", \"message\": \"<message>\" }`, with optional `errors`, `error_code`, `code`, `language`, `region`, and `request_id` fields.\n\nRead `error` first and fall back to `message`. Branch on the HTTP status and on `error_code` / `code` when present, not on the message text.\n",
