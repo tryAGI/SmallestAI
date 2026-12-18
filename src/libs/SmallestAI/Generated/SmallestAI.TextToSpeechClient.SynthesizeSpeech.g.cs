@@ -46,7 +46,7 @@ namespace SmallestAI
         /// <summary>
         /// Synthesize speech<br/>
         /// Synthesize speech from text in a single request. Pass `text` + `voice_id`, get back binary audio.<br/>
-        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Requests that set it or omit `model` are served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, requests that set it or omit `model` are served and billed as `lightning_v3.1_pro`. Hebrew (`he`) isn't supported on Pro, so those requests fail. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// **Language behaviour on `lightning_v3.1_pro`:** pass `language: en` for UK + American accented English, pass `language: hi` for Indian accented English + Hindi (code-switching), or omit `language` to default to `en + hi` (mixed Indian + Western English coverage). Pro supports 31 languages total (10 Indic, 8 Asian &amp; Middle Eastern, 13 European including Dutch and Swedish). Pass the matching ISO 639-1 code (e.g. `ta`, `de`, `ja`) with a Pro voice from that language, or use `auto` to route across all supported languages with any English or Hindi voice. See the [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro#supported-languages) for the full list. On the preview checkpoint `lightning_v3.1_pro_10_26`, pass `en` (English), `es` (Spanish with English code-switching) or `hi` (Hindi with English code-switching); see [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
         /// ## When to use this<br/>
         /// - **Use this** for short utterances you can render before playback (notifications, prompts, batch jobs, audio file generation).<br/>
@@ -107,7 +107,7 @@ namespace SmallestAI
         ///   }' --output speech.wav<br/>
         /// ```<br/>
         /// ## Common gotchas<br/>
-        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026 and is served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, it's served and billed as `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// - **Cloned voices** (`voice_*`): create them with `model: lightning-v3.1-pro` on the voice-cloning API, then use the `voice_id` with `model: lightning_v3.1_pro`. The voice-cloning API still defaults to `lightning-v3.1` when `model` is omitted, so set it.<br/>
         /// - **44.1 kHz output** is supported but most playback environments are happy with 24 kHz — drop the sample rate if bandwidth matters.
         /// </summary>
@@ -136,7 +136,7 @@ namespace SmallestAI
         /// <summary>
         /// Synthesize speech<br/>
         /// Synthesize speech from text in a single request. Pass `text` + `voice_id`, get back binary audio.<br/>
-        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Requests that set it or omit `model` are served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, requests that set it or omit `model` are served and billed as `lightning_v3.1_pro`. Hebrew (`he`) isn't supported on Pro, so those requests fail. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// **Language behaviour on `lightning_v3.1_pro`:** pass `language: en` for UK + American accented English, pass `language: hi` for Indian accented English + Hindi (code-switching), or omit `language` to default to `en + hi` (mixed Indian + Western English coverage). Pro supports 31 languages total (10 Indic, 8 Asian &amp; Middle Eastern, 13 European including Dutch and Swedish). Pass the matching ISO 639-1 code (e.g. `ta`, `de`, `ja`) with a Pro voice from that language, or use `auto` to route across all supported languages with any English or Hindi voice. See the [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro#supported-languages) for the full list. On the preview checkpoint `lightning_v3.1_pro_10_26`, pass `en` (English), `es` (Spanish with English code-switching) or `hi` (Hindi with English code-switching); see [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
         /// ## When to use this<br/>
         /// - **Use this** for short utterances you can render before playback (notifications, prompts, batch jobs, audio file generation).<br/>
@@ -197,7 +197,7 @@ namespace SmallestAI
         ///   }' --output speech.wav<br/>
         /// ```<br/>
         /// ## Common gotchas<br/>
-        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026 and is served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, it's served and billed as `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// - **Cloned voices** (`voice_*`): create them with `model: lightning-v3.1-pro` on the voice-cloning API, then use the `voice_id` with `model: lightning_v3.1_pro`. The voice-cloning API still defaults to `lightning-v3.1` when `model` is omitted, so set it.<br/>
         /// - **44.1 kHz output** is supported but most playback environments are happy with 24 kHz — drop the sample rate if bandwidth matters.
         /// </summary>
@@ -649,7 +649,7 @@ namespace SmallestAI
         /// <summary>
         /// Synthesize speech<br/>
         /// Synthesize speech from text in a single request. Pass `text` + `voice_id`, get back binary audio.<br/>
-        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Requests that set it or omit `model` are served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, requests that set it or omit `model` are served and billed as `lightning_v3.1_pro`. Hebrew (`he`) isn't supported on Pro, so those requests fail. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// **Language behaviour on `lightning_v3.1_pro`:** pass `language: en` for UK + American accented English, pass `language: hi` for Indian accented English + Hindi (code-switching), or omit `language` to default to `en + hi` (mixed Indian + Western English coverage). Pro supports 31 languages total (10 Indic, 8 Asian &amp; Middle Eastern, 13 European including Dutch and Swedish). Pass the matching ISO 639-1 code (e.g. `ta`, `de`, `ja`) with a Pro voice from that language, or use `auto` to route across all supported languages with any English or Hindi voice. See the [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro#supported-languages) for the full list. On the preview checkpoint `lightning_v3.1_pro_10_26`, pass `en` (English), `es` (Spanish with English code-switching) or `hi` (Hindi with English code-switching); see [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
         /// ## When to use this<br/>
         /// - **Use this** for short utterances you can render before playback (notifications, prompts, batch jobs, audio file generation).<br/>
@@ -710,7 +710,7 @@ namespace SmallestAI
         ///   }' --output speech.wav<br/>
         /// ```<br/>
         /// ## Common gotchas<br/>
-        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026 and is served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, it's served and billed as `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// - **Cloned voices** (`voice_*`): create them with `model: lightning-v3.1-pro` on the voice-cloning API, then use the `voice_id` with `model: lightning_v3.1_pro`. The voice-cloning API still defaults to `lightning-v3.1` when `model` is omitted, so set it.<br/>
         /// - **44.1 kHz output** is supported but most playback environments are happy with 24 kHz — drop the sample rate if bandwidth matters.
         /// </summary>
@@ -1167,7 +1167,7 @@ namespace SmallestAI
         /// <summary>
         /// Synthesize speech<br/>
         /// Synthesize speech from text in a single request. Pass `text` + `voice_id`, get back binary audio.<br/>
-        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Requests that set it or omit `model` are served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, requests that set it or omit `model` are served and billed as `lightning_v3.1_pro`. Hebrew (`he`) isn't supported on Pro, so those requests fail. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// **Language behaviour on `lightning_v3.1_pro`:** pass `language: en` for UK + American accented English, pass `language: hi` for Indian accented English + Hindi (code-switching), or omit `language` to default to `en + hi` (mixed Indian + Western English coverage). Pro supports 31 languages total (10 Indic, 8 Asian &amp; Middle Eastern, 13 European including Dutch and Swedish). Pass the matching ISO 639-1 code (e.g. `ta`, `de`, `ja`) with a Pro voice from that language, or use `auto` to route across all supported languages with any English or Hindi voice. See the [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro#supported-languages) for the full list. On the preview checkpoint `lightning_v3.1_pro_10_26`, pass `en` (English), `es` (Spanish with English code-switching) or `hi` (Hindi with English code-switching); see [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
         /// ## When to use this<br/>
         /// - **Use this** for short utterances you can render before playback (notifications, prompts, batch jobs, audio file generation).<br/>
@@ -1228,7 +1228,7 @@ namespace SmallestAI
         ///   }' --output speech.wav<br/>
         /// ```<br/>
         /// ## Common gotchas<br/>
-        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026 and is served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, it's served and billed as `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// - **Cloned voices** (`voice_*`): create them with `model: lightning-v3.1-pro` on the voice-cloning API, then use the `voice_id` with `model: lightning_v3.1_pro`. The voice-cloning API still defaults to `lightning-v3.1` when `model` is omitted, so set it.<br/>
         /// - **44.1 kHz output** is supported but most playback environments are happy with 24 kHz — drop the sample rate if bandwidth matters.
         /// </summary>
@@ -1713,7 +1713,7 @@ namespace SmallestAI
         /// <summary>
         /// Synthesize speech<br/>
         /// Synthesize speech from text in a single request. Pass `text` + `voice_id`, get back binary audio.<br/>
-        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Requests that set it or omit `model` are served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, requests that set it or omit `model` are served and billed as `lightning_v3.1_pro`. Hebrew (`he`) isn't supported on Pro, so those requests fail. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// **Language behaviour on `lightning_v3.1_pro`:** pass `language: en` for UK + American accented English, pass `language: hi` for Indian accented English + Hindi (code-switching), or omit `language` to default to `en + hi` (mixed Indian + Western English coverage). Pro supports 31 languages total (10 Indic, 8 Asian &amp; Middle Eastern, 13 European including Dutch and Swedish). Pass the matching ISO 639-1 code (e.g. `ta`, `de`, `ja`) with a Pro voice from that language, or use `auto` to route across all supported languages with any English or Hindi voice. See the [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro#supported-languages) for the full list. On the preview checkpoint `lightning_v3.1_pro_10_26`, pass `en` (English), `es` (Spanish with English code-switching) or `hi` (Hindi with English code-switching); see [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
         /// ## When to use this<br/>
         /// - **Use this** for short utterances you can render before playback (notifications, prompts, batch jobs, audio file generation).<br/>
@@ -1774,7 +1774,7 @@ namespace SmallestAI
         ///   }' --output speech.wav<br/>
         /// ```<br/>
         /// ## Common gotchas<br/>
-        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026 and is served by `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, it's served and billed as `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
         /// - **Cloned voices** (`voice_*`): create them with `model: lightning-v3.1-pro` on the voice-cloning API, then use the `voice_id` with `model: lightning_v3.1_pro`. The voice-cloning API still defaults to `lightning-v3.1` when `model` is omitted, so set it.<br/>
         /// - **44.1 kHz output** is supported but most playback environments are happy with 24 kHz — drop the sample rate if bandwidth matters.
         /// </summary>
@@ -1789,9 +1789,10 @@ namespace SmallestAI
         /// </param>
         /// <param name="model">
         /// TTS model to route the request to. Controls which model pool serves<br/>
-        /// this synthesis. If you omit `model`, `lightning_v3.1_pro` serves the request.<br/>
-        /// - `lightning_v3.1`: standard Lightning v3.1. Retired on Nov<br/>
-        ///   30, 2026; served by `lightning_v3.1_pro`.<br/>
+        /// this synthesis. Since Dec 17, 2026, if you omit `model`, `lightning_v3.1_pro` serves and bills the request.<br/>
+        /// - `lightning_v3.1`: standard Lightning v3.1. Retired; since<br/>
+        ///   Dec 17, 2026, served and billed as `lightning_v3.1_pro`. Hebrew<br/>
+        ///   (`he`) isn't supported on Pro and returns `400`.<br/>
         /// - `lightning_v3.1_pro` — Lightning v3.1 Pro pool. Improved audio<br/>
         ///   quality and naturalness, with a curated voice catalog. See the<br/>
         ///   [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro)<br/>
