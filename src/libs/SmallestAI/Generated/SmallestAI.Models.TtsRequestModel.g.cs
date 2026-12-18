@@ -5,9 +5,10 @@ namespace SmallestAI
 {
     /// <summary>
     /// TTS model to route the request to. Controls which model pool serves<br/>
-    /// this synthesis. If you omit `model`, `lightning_v3.1_pro` serves the request.<br/>
-    /// - `lightning_v3.1`: standard Lightning v3.1. Retired on Nov<br/>
-    ///   30, 2026; served by `lightning_v3.1_pro`.<br/>
+    /// this synthesis. Since Dec 17, 2026, if you omit `model`, `lightning_v3.1_pro` serves and bills the request.<br/>
+    /// - `lightning_v3.1`: standard Lightning v3.1. Retired; since<br/>
+    ///   Dec 17, 2026, served and billed as `lightning_v3.1_pro`. Hebrew<br/>
+    ///   (`he`) isn't supported on Pro and returns `400`.<br/>
     /// - `lightning_v3.1_pro` — Lightning v3.1 Pro pool. Improved audio<br/>
     ///   quality and naturalness, with a curated voice catalog. See the<br/>
     ///   [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro)<br/>
@@ -24,7 +25,7 @@ namespace SmallestAI
     public enum TtsRequestModel
     {
         /// <summary>
-        /// standard Lightning v3.1. Retired on Nov
+        /// standard Lightning v3.1. Retired; since
         /// </summary>
         LightningV31,
         /// <summary>

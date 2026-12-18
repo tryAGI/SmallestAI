@@ -43,7 +43,7 @@ namespace SmallestAI
 
         /// <summary>
         /// Create a Voice Clone<br/>
-        /// Create an instant voice clone in a single call. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026 and no longer works: pass `model=lightning-v3.1-pro`. See [Deprecation notices](/api-reference/deprecations/models).
+        /// Create an instant voice clone in a single call. If you omit `model`, the clone is still created as `lightning-v3.1`, and Lightning v3.1 Pro serves it like any other `lightning-v3.1` clone. Pass `model=lightning-v3.1-pro` for new clones. See [Deprecation notices](/api-reference/deprecations/models).
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -66,7 +66,7 @@ namespace SmallestAI
         }
         /// <summary>
         /// Create a Voice Clone<br/>
-        /// Create an instant voice clone in a single call. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026 and no longer works: pass `model=lightning-v3.1-pro`. See [Deprecation notices](/api-reference/deprecations/models).
+        /// Create an instant voice clone in a single call. If you omit `model`, the clone is still created as `lightning-v3.1`, and Lightning v3.1 Pro serves it like any other `lightning-v3.1` clone. Pass `model=lightning-v3.1-pro` for new clones. See [Deprecation notices](/api-reference/deprecations/models).
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
@@ -627,7 +627,7 @@ namespace SmallestAI
         }
         /// <summary>
         /// Create a Voice Clone<br/>
-        /// Create an instant voice clone in a single call. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026 and no longer works: pass `model=lightning-v3.1-pro`. See [Deprecation notices](/api-reference/deprecations/models).
+        /// Create an instant voice clone in a single call. If you omit `model`, the clone is still created as `lightning-v3.1`, and Lightning v3.1 Pro serves it like any other `lightning-v3.1` clone. Pass `model=lightning-v3.1-pro` for new clones. See [Deprecation notices](/api-reference/deprecations/models).
         /// </summary>
         /// <param name="displayName">
         /// Human-readable name for the voice clone.
@@ -664,7 +664,7 @@ namespace SmallestAI
         /// A code the model doesn't support returns 400 `Invalid language. Supported: ...` with that model's list.
         /// </param>
         /// <param name="model">
-        /// Voice cloning model. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026, and clones made on it no longer work.<br/>
+        /// Voice cloning model. Defaults to `lightning-v3.1`, which is retired. Pass `lightning-v3.1-pro` for new clones.<br/>
         /// Pass `lightning-v3.1-pro` to clone onto the premium Pro pool.<br/>
         /// `lightning-v2` is accepted by the schema for historical<br/>
         /// reasons but is deprecated: the server returns 400 with<br/>
@@ -706,7 +706,7 @@ namespace SmallestAI
 
         /// <summary>
         /// Create a Voice Clone<br/>
-        /// Create an instant voice clone in a single call. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026 and no longer works: pass `model=lightning-v3.1-pro`. See [Deprecation notices](/api-reference/deprecations/models).
+        /// Create an instant voice clone in a single call. If you omit `model`, the clone is still created as `lightning-v3.1`, and Lightning v3.1 Pro serves it like any other `lightning-v3.1` clone. Pass `model=lightning-v3.1-pro` for new clones. See [Deprecation notices](/api-reference/deprecations/models).
         /// </summary>
         /// <param name="displayName">
         /// Human-readable name for the voice clone.
@@ -743,7 +743,7 @@ namespace SmallestAI
         /// A code the model doesn't support returns 400 `Invalid language. Supported: ...` with that model's list.
         /// </param>
         /// <param name="model">
-        /// Voice cloning model. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026, and clones made on it no longer work.<br/>
+        /// Voice cloning model. Defaults to `lightning-v3.1`, which is retired. Pass `lightning-v3.1-pro` for new clones.<br/>
         /// Pass `lightning-v3.1-pro` to clone onto the premium Pro pool.<br/>
         /// `lightning-v2` is accepted by the schema for historical<br/>
         /// reasons but is deprecated: the server returns 400 with<br/>
@@ -1317,7 +1317,7 @@ namespace SmallestAI
         }
         /// <summary>
         /// Create a Voice Clone<br/>
-        /// Create an instant voice clone in a single call. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026 and no longer works: pass `model=lightning-v3.1-pro`. See [Deprecation notices](/api-reference/deprecations/models).
+        /// Create an instant voice clone in a single call. If you omit `model`, the clone is still created as `lightning-v3.1`, and Lightning v3.1 Pro serves it like any other `lightning-v3.1` clone. Pass `model=lightning-v3.1-pro` for new clones. See [Deprecation notices](/api-reference/deprecations/models).
         /// </summary>
         /// <param name="displayName">
         /// Human-readable name for the voice clone.
@@ -1354,7 +1354,7 @@ namespace SmallestAI
         /// A code the model doesn't support returns 400 `Invalid language. Supported: ...` with that model's list.
         /// </param>
         /// <param name="model">
-        /// Voice cloning model. Defaults to `lightning-v3.1`, which was retired on Nov 30, 2026, and clones made on it no longer work.<br/>
+        /// Voice cloning model. Defaults to `lightning-v3.1`, which is retired. Pass `lightning-v3.1-pro` for new clones.<br/>
         /// Pass `lightning-v3.1-pro` to clone onto the premium Pro pool.<br/>
         /// `lightning-v2` is accepted by the schema for historical<br/>
         /// reasons but is deprecated: the server returns 400 with<br/>
