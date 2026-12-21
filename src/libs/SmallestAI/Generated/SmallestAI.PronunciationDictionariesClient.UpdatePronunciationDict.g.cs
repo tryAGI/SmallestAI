@@ -411,6 +411,43 @@ namespace SmallestAI
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Another dictionary in your organization already has this `name`.
+                            if ((int)__response.StatusCode == 409)
+                            {
+                                string? __content_409 = null;
+                                global::System.Exception? __exception_409 = null;
+                                global::SmallestAI.ErrorResponse? __value_409 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::SmallestAI.ErrorResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::SmallestAI.ErrorResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_409 = __ex;
+                                }
+
+
+                                throw global::SmallestAI.ApiException<global::SmallestAI.ErrorResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_409 is { Length: > 0 } ? __content_409 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_409,
+                                    responseBody: __content_409,
+                                    responseObject: __value_409,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Internal server error
                             if ((int)__response.StatusCode == 500)
                             {
@@ -551,6 +588,9 @@ namespace SmallestAI
         /// <param name="id">
         /// ID of the pronunciation dictionary to update
         /// </param>
+        /// <param name="name">
+        /// New name for the dictionary, 1 to 100 characters. Leave it out to keep the current name. A name another dictionary in your organization already uses returns `409`.
+        /// </param>
         /// <param name="items">
         /// The full list of word-pronunciation pairs. It replaces every word in the dictionary.
         /// </param>
@@ -560,12 +600,14 @@ namespace SmallestAI
         public async global::System.Threading.Tasks.Task<global::SmallestAI.UpdatePronunciationDictResponse> UpdatePronunciationDictAsync(
             string id,
             global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items,
+            string? name = default,
             global::SmallestAI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __request = new global::SmallestAI.UpdatePronunciationDictRequest
             {
                 Id = id,
+                Name = name,
                 Items = items,
             };
 

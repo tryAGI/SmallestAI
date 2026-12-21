@@ -179,7 +179,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Synthesized speech retrieved successfully.",
+            "description": "The synthesized audio, in the format `output_format` asks for. The\n`Content-Type` header matches it:\n\n| `output_format` | `Content-Type` | Body |\n| --- | --- | --- |\n| `pcm` (default) | `application/octet-stream` | Raw 16-bit PCM samples, no header. Saved as a `.wav` file, most players can't open it: send `\"output_format\": \"wav\"` for a playable file. |\n| `wav` | `audio/wav` | A WAV file: 16-bit PCM with a WAV header. |\n| `mp3` | `audio/mpeg` | An MP3 file. |\n| `ulaw` | `audio/basic` | 8-bit μ-law samples, no header. |\n| `alaw` | `audio/basic` | 8-bit A-law samples, no header. |\n",
             "content": {
               "application/octet-stream": {
                 "schema": {
@@ -612,6 +612,16 @@
               }
             }
           },
+          "409": {
+            "description": "Another dictionary in your organization already has this `name`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -668,6 +678,16 @@
           },
           "401": {
             "description": "Unauthorized - Invalid or missing authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another dictionary in your organization already has this `name`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1137,6 +1157,202 @@
           }
         ]
       }
+    },
+    "/waves/v1/analytics/usage/summary": {
+      "get": {
+        "operationId": "usage_getUsageSummary",
+        "summary": "Usage summary",
+        "description": "Your organization's usage over a time range, per product, bucketed by hour or day:\ntext to speech (`tts`) in characters, speech to text (`stt`) in minutes, the LLM\n(`slm`) in tokens, and speech to speech (`s2s`) in minutes. Each product also\ngets a request count per bucket, a `totals` entry and the models it used.\n\nRanges of up to one day are bucketed by hour (`bucket: hour`); longer ranges are\nbucketed by day. The range can't be longer than 92 days. Buckets start on the\nhour or at midnight UTC.\n\nUsage is stored per region. `api.smallest.ai` answers from the region nearest\nyou, so to see all of it, call `api.india.smallest.ai` and `api.us.smallest.ai`\nand add the results. Voice agent (Atoms) calls are billed by Atoms and aren't\ncounted here.\n",
+        "tags": [
+          "usage"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Start of the range, an ISO 8601 datetime with a time and zone, such as `2026-12-01T00:00:00Z`. A date on its own returns `400`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "End of the range, an ISO 8601 datetime such as `2026-12-08T00:00:00Z`. It can't be before `from`, and the range can't be longer than 92 days.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "description": "Count only this model, an exact match such as `lightning-v3.1-pro`, `pulse` or `hydra-v1.1`. Use a name from `models` (summary) or `model` (by model). An unknown name returns zeros, not an error.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage per product for the range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageSummaryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid: `from` or `to` is missing or not a datetime, `from` is after `to`, or the range is longer than 92 days.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageSummaryRequestBadRequestError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageSummaryRequestUnauthorizedError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 300 analytics requests in a minute with this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageSummaryRequestTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageSummaryRequestInternalServerError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/waves/v1/analytics/usage/breakdown": {
+      "get": {
+        "operationId": "usage_getUsageBreakdown",
+        "summary": "Usage by model",
+        "description": "Your organization's total usage over a time range, one row per product and model,\nwith the request count and the usage in that product's unit. Within each\nproduct, rows are sorted by request count, highest first. The range can't be\nlonger than 92 days.\n\nUsage is stored per region. `api.smallest.ai` answers from the region nearest\nyou, so to see all of it, call `api.india.smallest.ai` and `api.us.smallest.ai`\nand add the results. Voice agent (Atoms) calls are billed by Atoms and aren't\ncounted here.\n",
+        "tags": [
+          "usage"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Start of the range, an ISO 8601 datetime with a time and zone, such as `2026-12-01T00:00:00Z`. A date on its own returns `400`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "End of the range, an ISO 8601 datetime such as `2026-12-08T00:00:00Z`. It can't be before `from`, and the range can't be longer than 92 days.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "description": "Count only this model, an exact match such as `lightning-v3.1-pro`, `pulse` or `hydra-v1.1`. Use a name from `models` (summary) or `model` (by model). An unknown name returns zeros, not an error.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage per product and model for the range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageBreakdownResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid: `from` or `to` is missing or not a datetime, `from` is after `to`, or the range is longer than 92 days.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageBreakdownRequestBadRequestError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageBreakdownRequestUnauthorizedError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 300 analytics requests in a minute with this API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageBreakdownRequestTooManyRequestsError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUsageBreakdownRequestInternalServerError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "tags": [
@@ -1163,6 +1379,9 @@
     },
     {
       "name": "electron"
+    },
+    {
+      "name": "usage"
     }
   ],
   "servers": [
@@ -1429,7 +1648,7 @@
           "alaw"
         ],
         "default": "pcm",
-        "description": "Format of the returned audio. `pcm` is the lowest-latency option\nbut requires a decoder to play; `mp3` and `wav` are directly\nplayable in browsers and most media players. The server default\nis `pcm` when the field is omitted — the API playground uses\n`mp3` so the generated audio is directly playable.\n",
+        "description": "Format of the returned audio. `pcm` is the lowest-latency option\nbut requires a decoder to play; `mp3` and `wav` are directly\nplayable in browsers and most media players. The server default\nis `pcm` when the field is omitted — the API playground uses\n`mp3` so the generated audio is directly playable.\n\nOn `POST /waves/v1/tts`, the response `Content-Type` follows it:\n`pcm` is `application/octet-stream`, `wav` is `audio/wav`, `mp3`\nis `audio/mpeg`, and `ulaw` and `alaw` are `audio/basic`. `pcm`\nhas no WAV header, so send `wav` if you save the response to a\n`.wav` file.\n",
         "title": "TtsRequestOutputFormat"
       },
       "TtsRequest": {
@@ -1439,12 +1658,10 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 8000,
-            "default": "Hello from Waves TTS.",
             "description": "The text to convert to speech. Max 8000 characters after trim; whitespace-only strings are rejected."
           },
           "voice_id": {
             "type": "string",
-            "default": "magnus",
             "description": "The voice identifier to use for speech generation. See the model card for available voices per model."
           },
           "model": {
@@ -1488,7 +1705,7 @@
           "output_format": {
             "$ref": "#/components/schemas/TtsRequestOutputFormat",
             "default": "pcm",
-            "description": "Format of the returned audio. `pcm` is the lowest-latency option\nbut requires a decoder to play; `mp3` and `wav` are directly\nplayable in browsers and most media players. The server default\nis `pcm` when the field is omitted — the API playground uses\n`mp3` so the generated audio is directly playable.\n"
+            "description": "Format of the returned audio. `pcm` is the lowest-latency option\nbut requires a decoder to play; `mp3` and `wav` are directly\nplayable in browsers and most media players. The server default\nis `pcm` when the field is omitted — the API playground uses\n`mp3` so the generated audio is directly playable.\n\nOn `POST /waves/v1/tts`, the response `Content-Type` follows it:\n`pcm` is `application/octet-stream`, `wav` is `audio/wav`, `mp3`\nis `audio/mpeg`, and `ulaw` and `alaw` are `audio/basic`. `pcm`\nhas no WAV header, so send `wav` if you save the response to a\n`.wav` file.\n"
           },
           "pronunciation_dicts": {
             "type": "array",
@@ -1941,6 +2158,10 @@
             "type": "string",
             "description": "Unique identifier for the pronunciation dictionary"
           },
+          "name": {
+            "type": "string",
+            "description": "The dictionary's name. Left out when the dictionary has no name."
+          },
           "items": {
             "type": "array",
             "items": {
@@ -1989,6 +2210,12 @@
       "CreatePronunciationDictRequest": {
         "type": "object",
         "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Optional name for the dictionary, 1 to 100 characters. Names are unique in your organization: a name another dictionary already uses returns `409`."
+          },
           "items": {
             "type": "array",
             "items": {
@@ -2010,6 +2237,12 @@
             "minLength": 1,
             "description": "ID of the pronunciation dictionary to update"
           },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "New name for the dictionary, 1 to 100 characters. Leave it out to keep the current name. A name another dictionary in your organization already uses returns `409`."
+          },
           "items": {
             "type": "array",
             "items": {
@@ -2030,6 +2263,10 @@
           "id": {
             "type": "string",
             "description": "ID of the updated pronunciation dictionary"
+          },
+          "name": {
+            "type": "string",
+            "description": "The dictionary's name. Left out when the dictionary has no name."
           },
           "items": {
             "type": "array",
@@ -2942,6 +3179,338 @@
           }
         },
         "title": "Error"
+      },
+      "UsageSummaryResponseBucket": {
+        "type": "string",
+        "enum": [
+          "hour",
+          "day"
+        ],
+        "description": "`hour` for ranges of up to one day, `day` for longer ranges.",
+        "title": "UsageSummaryResponseBucket"
+      },
+      "UsageSummaryResponseTts": {
+        "type": "object",
+        "properties": {
+          "requests": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Characters synthesized in each bucket."
+          }
+        },
+        "description": "Text to speech.",
+        "title": "UsageSummaryResponseTts"
+      },
+      "UsageSummaryResponseStt": {
+        "type": "object",
+        "properties": {
+          "requests": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "minutes": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Billable audio minutes in each bucket."
+          }
+        },
+        "description": "Speech to text.",
+        "title": "UsageSummaryResponseStt"
+      },
+      "UsageSummaryResponseSlm": {
+        "type": "object",
+        "properties": {
+          "requests": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "uncachedInputTokens": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "cachedInputTokens": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "outputTokens": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        },
+        "description": "The LLM (chat completions and other token-billed calls).",
+        "title": "UsageSummaryResponseSlm"
+      },
+      "UsageSummaryResponseS2S": {
+        "type": "object",
+        "properties": {
+          "requests": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "minutes": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Session minutes in each bucket."
+          }
+        },
+        "description": "Speech to speech.",
+        "title": "UsageSummaryResponseS2S"
+      },
+      "UsageSummaryResponseModels": {
+        "type": "object",
+        "properties": {
+          "tts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "slm": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "s2s": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "For each product, the models used in the range, most requests first. Not filtered by `model`.",
+        "title": "UsageSummaryResponseModels"
+      },
+      "UsageSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "$ref": "#/components/schemas/UsageSummaryResponseBucket",
+            "description": "`hour` for ranges of up to one day, `day` for longer ranges."
+          },
+          "timestamps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Start of each bucket, ISO 8601 in UTC. Every array under `tts`, `stt`, `slm` and `s2s` is index-aligned with it."
+          },
+          "tts": {
+            "$ref": "#/components/schemas/UsageSummaryResponseTts",
+            "description": "Text to speech."
+          },
+          "stt": {
+            "$ref": "#/components/schemas/UsageSummaryResponseStt",
+            "description": "Speech to text."
+          },
+          "slm": {
+            "$ref": "#/components/schemas/UsageSummaryResponseSlm",
+            "description": "The LLM (chat completions and other token-billed calls)."
+          },
+          "s2s": {
+            "$ref": "#/components/schemas/UsageSummaryResponseS2S",
+            "description": "Speech to speech."
+          },
+          "totals": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "format": "double"
+              }
+            },
+            "description": "The sum of each array over the whole range, keyed the same way (`totals.tts.characters`, `totals.stt.minutes` and so on)."
+          },
+          "models": {
+            "$ref": "#/components/schemas/UsageSummaryResponseModels",
+            "description": "For each product, the models used in the range, most requests first. Not filtered by `model`."
+          }
+        },
+        "title": "UsageSummaryResponse"
+      },
+      "WavesV1AnalyticsUsageSummaryGetResponsesContentApplicationJsonSchemaErrors": {
+        "type": "object",
+        "properties": {},
+        "description": "The first validation problem.",
+        "title": "WavesV1AnalyticsUsageSummaryGetResponsesContentApplicationJsonSchemaErrors"
+      },
+      "GetUsageSummaryRequestBadRequestError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "errors": {
+            "$ref": "#/components/schemas/WavesV1AnalyticsUsageSummaryGetResponsesContentApplicationJsonSchemaErrors",
+            "description": "The first validation problem."
+          }
+        },
+        "title": "GetUsageSummaryRequestBadRequestError"
+      },
+      "GetUsageSummaryRequestUnauthorizedError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "title": "GetUsageSummaryRequestUnauthorizedError"
+      },
+      "GetUsageSummaryRequestTooManyRequestsError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "title": "GetUsageSummaryRequestTooManyRequestsError"
+      },
+      "GetUsageSummaryRequestInternalServerError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "title": "GetUsageSummaryRequestInternalServerError"
+      },
+      "UsageBreakdownResponseRowsItemsProduct": {
+        "type": "string",
+        "enum": [
+          "tts",
+          "stt",
+          "slm",
+          "s2s"
+        ],
+        "title": "UsageBreakdownResponseRowsItemsProduct"
+      },
+      "UsageBreakdownResponseRowsItemsUsageUnit": {
+        "type": "string",
+        "enum": [
+          "characters",
+          "minutes",
+          "tokens"
+        ],
+        "title": "UsageBreakdownResponseRowsItemsUsageUnit"
+      },
+      "UsageBreakdownResponseRowsItems": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "$ref": "#/components/schemas/UsageBreakdownResponseRowsItemsProduct"
+          },
+          "model": {
+            "type": "string"
+          },
+          "requests": {
+            "type": "integer"
+          },
+          "usage": {
+            "type": "number",
+            "format": "double",
+            "description": "Usage in `usageUnit`. For `slm` it's input plus cached input plus output tokens."
+          },
+          "usageUnit": {
+            "$ref": "#/components/schemas/UsageBreakdownResponseRowsItemsUsageUnit"
+          }
+        },
+        "title": "UsageBreakdownResponseRowsItems"
+      },
+      "UsageBreakdownResponse": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageBreakdownResponseRowsItems"
+            }
+          }
+        },
+        "title": "UsageBreakdownResponse"
+      },
+      "WavesV1AnalyticsUsageBreakdownGetResponsesContentApplicationJsonSchemaErrors": {
+        "type": "object",
+        "properties": {},
+        "description": "The first validation problem.",
+        "title": "WavesV1AnalyticsUsageBreakdownGetResponsesContentApplicationJsonSchemaErrors"
+      },
+      "GetUsageBreakdownRequestBadRequestError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "errors": {
+            "$ref": "#/components/schemas/WavesV1AnalyticsUsageBreakdownGetResponsesContentApplicationJsonSchemaErrors",
+            "description": "The first validation problem."
+          }
+        },
+        "title": "GetUsageBreakdownRequestBadRequestError"
+      },
+      "GetUsageBreakdownRequestUnauthorizedError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "title": "GetUsageBreakdownRequestUnauthorizedError"
+      },
+      "GetUsageBreakdownRequestTooManyRequestsError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "title": "GetUsageBreakdownRequestTooManyRequestsError"
+      },
+      "GetUsageBreakdownRequestInternalServerError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "title": "GetUsageBreakdownRequestInternalServerError"
       },
       "TranscriptionUrlRequest": {
         "type": "object",

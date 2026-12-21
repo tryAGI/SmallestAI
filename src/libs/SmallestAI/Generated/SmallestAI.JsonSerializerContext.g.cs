@@ -159,6 +159,18 @@ namespace SmallestAI
 
             typeof(global::SmallestAI.JsonConverters.ChatCompletionChoicesItemsFinishReasonNullableJsonConverter),
 
+            typeof(global::SmallestAI.JsonConverters.UsageSummaryResponseBucketJsonConverter),
+
+            typeof(global::SmallestAI.JsonConverters.UsageSummaryResponseBucketNullableJsonConverter),
+
+            typeof(global::SmallestAI.JsonConverters.UsageBreakdownResponseRowsItemsProductJsonConverter),
+
+            typeof(global::SmallestAI.JsonConverters.UsageBreakdownResponseRowsItemsProductNullableJsonConverter),
+
+            typeof(global::SmallestAI.JsonConverters.UsageBreakdownResponseRowsItemsUsageUnitJsonConverter),
+
+            typeof(global::SmallestAI.JsonConverters.UsageBreakdownResponseRowsItemsUsageUnitNullableJsonConverter),
+
             typeof(global::SmallestAI.JsonConverters.SpeechToTextTranscribeResponse200JsonConverter),
 
             typeof(global::SmallestAI.JsonConverters.SttErrorResponseErrorsJsonConverter),
@@ -289,6 +301,32 @@ namespace SmallestAI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ErrorError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::SmallestAI.ErrorErrorDetailsItems>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.Error))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageSummaryResponseBucket), TypeInfoPropertyName = "UsageSummaryResponseBucket2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageSummaryResponseTts))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<int>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<double>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageSummaryResponseStt))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageSummaryResponseSlm))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageSummaryResponseS2S))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageSummaryResponseModels))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageSummaryResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::System.DateTime>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, double>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1AnalyticsUsageSummaryGetResponsesContentApplicationJsonSchemaErrors))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageSummaryRequestBadRequestError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageSummaryRequestUnauthorizedError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageSummaryRequestTooManyRequestsError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageSummaryRequestInternalServerError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageBreakdownResponseRowsItemsProduct), TypeInfoPropertyName = "UsageBreakdownResponseRowsItemsProduct2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageBreakdownResponseRowsItemsUsageUnit), TypeInfoPropertyName = "UsageBreakdownResponseRowsItemsUsageUnit2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageBreakdownResponseRowsItems))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.UsageBreakdownResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::SmallestAI.UsageBreakdownResponseRowsItems>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.WavesV1AnalyticsUsageBreakdownGetResponsesContentApplicationJsonSchemaErrors))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageBreakdownRequestBadRequestError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageBreakdownRequestUnauthorizedError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageBreakdownRequestTooManyRequestsError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.GetUsageBreakdownRequestInternalServerError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.TranscriptionUrlRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ChatCompletionChunkDeltaToolCallFunction))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::SmallestAI.ChatCompletionChunkDeltaToolCall))]
@@ -314,6 +352,10 @@ namespace SmallestAI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::SmallestAI.ElectronMessage>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChoicesItems>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::SmallestAI.ErrorErrorDetailsItems>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<int>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<double>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::System.DateTime>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::SmallestAI.UsageBreakdownResponseRowsItems>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkDeltaToolCall>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkChoice>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::SmallestAI.PronunciationDict>))]

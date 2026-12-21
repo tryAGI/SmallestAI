@@ -37,6 +37,9 @@ namespace SmallestAI
         /// <param name="id">
         /// ID of the pronunciation dictionary to update
         /// </param>
+        /// <param name="name">
+        /// New name for the dictionary, 1 to 100 characters. Leave it out to keep the current name. A name another dictionary in your organization already uses returns `409`.
+        /// </param>
         /// <param name="items">
         /// The full list of word-pronunciation pairs. It replaces every word in the dictionary.
         /// </param>
@@ -46,6 +49,7 @@ namespace SmallestAI
         global::System.Threading.Tasks.Task<global::SmallestAI.UpdatePronunciationDictResponse> UpdatePronunciationDictAsync(
             string id,
             global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items,
+            string? name = default,
             global::SmallestAI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

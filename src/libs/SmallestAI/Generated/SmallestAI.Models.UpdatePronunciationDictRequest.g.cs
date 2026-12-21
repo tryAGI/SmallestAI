@@ -16,6 +16,12 @@ namespace SmallestAI
         public required string Id { get; set; }
 
         /// <summary>
+        /// New name for the dictionary, 1 to 100 characters. Leave it out to keep the current name. A name another dictionary in your organization already uses returns `409`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string? Name { get; set; }
+
+        /// <summary>
         /// The full list of word-pronunciation pairs. It replaces every word in the dictionary.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("items")]
@@ -37,14 +43,19 @@ namespace SmallestAI
         /// <param name="items">
         /// The full list of word-pronunciation pairs. It replaces every word in the dictionary.
         /// </param>
+        /// <param name="name">
+        /// New name for the dictionary, 1 to 100 characters. Leave it out to keep the current name. A name another dictionary in your organization already uses returns `409`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public UpdatePronunciationDictRequest(
             string id,
-            global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items)
+            global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items,
+            string? name)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.Name = name;
             this.Items = items ?? throw new global::System.ArgumentNullException(nameof(items));
         }
 
