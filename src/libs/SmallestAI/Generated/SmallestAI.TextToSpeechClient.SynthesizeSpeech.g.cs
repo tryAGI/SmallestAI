@@ -1780,12 +1780,10 @@ namespace SmallestAI
         /// </summary>
         /// <param name="xExpireContent"></param>
         /// <param name="text">
-        /// The text to convert to speech. Max 8000 characters after trim; whitespace-only strings are rejected.<br/>
-        /// Default Value: Hello from Waves TTS.
+        /// The text to convert to speech. Max 8000 characters after trim; whitespace-only strings are rejected.
         /// </param>
         /// <param name="voiceId">
-        /// The voice identifier to use for speech generation. See the model card for available voices per model.<br/>
-        /// Default Value: magnus
+        /// The voice identifier to use for speech generation. See the model card for available voices per model.
         /// </param>
         /// <param name="model">
         /// TTS model to route the request to. Controls which model pool serves<br/>
@@ -1924,6 +1922,11 @@ namespace SmallestAI
         /// playable in browsers and most media players. The server default<br/>
         /// is `pcm` when the field is omitted — the API playground uses<br/>
         /// `mp3` so the generated audio is directly playable.<br/>
+        /// On `POST /waves/v1/tts`, the response `Content-Type` follows it:<br/>
+        /// `pcm` is `application/octet-stream`, `wav` is `audio/wav`, `mp3`<br/>
+        /// is `audio/mpeg`, and `ulaw` and `alaw` are `audio/basic`. `pcm`<br/>
+        /// has no WAV header, so send `wav` if you save the response to a<br/>
+        /// `.wav` file.<br/>
         /// Default Value: pcm
         /// </param>
         /// <param name="pronunciationDicts">
@@ -1943,9 +1946,9 @@ namespace SmallestAI
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<byte[]> SynthesizeSpeechAsync(
+            string text,
+            string voiceId,
             global::SmallestAI.WavesV1TtsPostParametersXExpireContent? xExpireContent = default,
-            string text = "Hello from Waves TTS.",
-            string voiceId = "magnus",
             global::SmallestAI.TtsRequestModel? model = default,
             global::SmallestAI.TtsRequestSampleRate? sampleRate = default,
             double? speed = default,

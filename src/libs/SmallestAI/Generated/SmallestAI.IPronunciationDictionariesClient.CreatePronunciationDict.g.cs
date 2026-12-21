@@ -34,6 +34,9 @@ namespace SmallestAI
         /// Create<br/>
         /// Create a new pronunciation dictionary for the authenticated user
         /// </summary>
+        /// <param name="name">
+        /// Optional name for the dictionary, 1 to 100 characters. Names are unique in your organization: a name another dictionary already uses returns `409`.
+        /// </param>
         /// <param name="items">
         /// List of word-pronunciation pairs to create
         /// </param>
@@ -42,6 +45,7 @@ namespace SmallestAI
         /// <exception cref="global::System.InvalidOperationException"></exception>
         global::System.Threading.Tasks.Task<global::SmallestAI.PronunciationDict> CreatePronunciationDictAsync(
             global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items,
+            string? name = default,
             global::SmallestAI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

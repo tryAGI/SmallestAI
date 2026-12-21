@@ -16,6 +16,12 @@ namespace SmallestAI
         public required string Id { get; set; }
 
         /// <summary>
+        /// The dictionary's name. Left out when the dictionary has no name.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string? Name { get; set; }
+
+        /// <summary>
         /// Updated list of word-pronunciation pairs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("items")]
@@ -37,14 +43,19 @@ namespace SmallestAI
         /// <param name="items">
         /// Updated list of word-pronunciation pairs
         /// </param>
+        /// <param name="name">
+        /// The dictionary's name. Left out when the dictionary has no name.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public UpdatePronunciationDictResponse(
             string id,
-            global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items)
+            global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items,
+            string? name)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.Name = name;
             this.Items = items ?? throw new global::System.ArgumentNullException(nameof(items));
         }
 

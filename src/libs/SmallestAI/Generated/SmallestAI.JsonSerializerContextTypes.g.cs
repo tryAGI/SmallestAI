@@ -502,47 +502,151 @@ namespace SmallestAI
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.TranscriptionUrlRequest? Type116 { get; set; }
+        public global::SmallestAI.UsageSummaryResponseBucket? Type116 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.ChatCompletionChunkDeltaToolCallFunction? Type117 { get; set; }
+        public global::SmallestAI.UsageSummaryResponseTts? Type117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.ChatCompletionChunkDeltaToolCall? Type118 { get; set; }
+        public global::System.Collections.Generic.IList<int>? Type118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.ChatCompletionChunkDelta? Type119 { get; set; }
+        public global::System.Collections.Generic.IList<double>? Type119 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::SmallestAI.ChatCompletionChunkDeltaToolCall>? Type120 { get; set; }
+        public global::SmallestAI.UsageSummaryResponseStt? Type120 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.ChatCompletionChunkChoice? Type121 { get; set; }
+        public global::SmallestAI.UsageSummaryResponseSlm? Type121 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.ChatCompletionChunk? Type122 { get; set; }
+        public global::SmallestAI.UsageSummaryResponseS2S? Type122 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::SmallestAI.ChatCompletionChunkChoice>? Type123 { get; set; }
+        public global::SmallestAI.UsageSummaryResponseModels? Type123 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::SmallestAI.CreateVoiceCloneRequest? Type124 { get; set; }
+        public global::SmallestAI.UsageSummaryResponse? Type124 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public byte[]? Type125 { get; set; }
+        public global::System.Collections.Generic.IList<global::System.DateTime>? Type125 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::SmallestAI.PronunciationDict>? Type126 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.Dictionary<string, double>>? Type126 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.WavesV1AnalyticsUsageSummaryGetResponsesContentApplicationJsonSchemaErrors? Type127 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageSummaryRequestBadRequestError? Type128 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageSummaryRequestUnauthorizedError? Type129 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageSummaryRequestTooManyRequestsError? Type130 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageSummaryRequestInternalServerError? Type131 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.UsageBreakdownResponseRowsItemsProduct? Type132 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.UsageBreakdownResponseRowsItemsUsageUnit? Type133 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.UsageBreakdownResponseRowsItems? Type134 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.UsageBreakdownResponse? Type135 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::SmallestAI.UsageBreakdownResponseRowsItems>? Type136 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.WavesV1AnalyticsUsageBreakdownGetResponsesContentApplicationJsonSchemaErrors? Type137 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageBreakdownRequestBadRequestError? Type138 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageBreakdownRequestUnauthorizedError? Type139 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageBreakdownRequestTooManyRequestsError? Type140 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.GetUsageBreakdownRequestInternalServerError? Type141 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.TranscriptionUrlRequest? Type142 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.ChatCompletionChunkDeltaToolCallFunction? Type143 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.ChatCompletionChunkDeltaToolCall? Type144 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.ChatCompletionChunkDelta? Type145 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::SmallestAI.ChatCompletionChunkDeltaToolCall>? Type146 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.ChatCompletionChunkChoice? Type147 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.ChatCompletionChunk? Type148 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::SmallestAI.ChatCompletionChunkChoice>? Type149 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::SmallestAI.CreateVoiceCloneRequest? Type150 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public byte[]? Type151 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::SmallestAI.PronunciationDict>? Type152 { get; set; }
 
         /// <summary>
         ///
@@ -607,14 +711,30 @@ namespace SmallestAI
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkDeltaToolCall>? ListType15 { get; set; }
+        public global::System.Collections.Generic.List<int>? ListType15 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkChoice>? ListType16 { get; set; }
+        public global::System.Collections.Generic.List<double>? ListType16 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::SmallestAI.PronunciationDict>? ListType17 { get; set; }
+        public global::System.Collections.Generic.List<global::System.DateTime>? ListType17 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::SmallestAI.UsageBreakdownResponseRowsItems>? ListType18 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkDeltaToolCall>? ListType19 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::SmallestAI.ChatCompletionChunkChoice>? ListType20 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::SmallestAI.PronunciationDict>? ListType21 { get; set; }
     }
 }

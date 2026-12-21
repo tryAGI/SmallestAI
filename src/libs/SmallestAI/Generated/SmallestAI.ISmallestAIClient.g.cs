@@ -72,6 +72,11 @@ namespace SmallestAI
         /// <summary>
         ///
         /// </summary>
+        public UsageClient Usage { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public VoiceCloningClient VoiceCloning { get; }
 
         /// <summary>

@@ -16,6 +16,12 @@ namespace SmallestAI
         public required string Id { get; set; }
 
         /// <summary>
+        /// The dictionary's name. Left out when the dictionary has no name.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string? Name { get; set; }
+
+        /// <summary>
         /// List of word-pronunciation pairs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("items")]
@@ -47,15 +53,20 @@ namespace SmallestAI
         /// <param name="createdAt">
         /// Timestamp when the dictionary was created
         /// </param>
+        /// <param name="name">
+        /// The dictionary's name. Left out when the dictionary has no name.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public PronunciationDict(
             string id,
             global::System.Collections.Generic.IList<global::SmallestAI.PronunciationItem> items,
-            global::System.DateTime createdAt)
+            global::System.DateTime createdAt,
+            string? name)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
+            this.Name = name;
             this.Items = items ?? throw new global::System.ArgumentNullException(nameof(items));
             this.CreatedAt = createdAt;
         }

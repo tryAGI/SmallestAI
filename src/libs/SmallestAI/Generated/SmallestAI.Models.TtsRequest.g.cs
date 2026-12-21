@@ -9,22 +9,18 @@ namespace SmallestAI
     public sealed partial class TtsRequest
     {
         /// <summary>
-        /// The text to convert to speech. Max 8000 characters after trim; whitespace-only strings are rejected.<br/>
-        /// Default Value: Hello from Waves TTS.
+        /// The text to convert to speech. Max 8000 characters after trim; whitespace-only strings are rejected.
         /// </summary>
-        /// <default>"Hello from Waves TTS."</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("text")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string Text { get; set; } = "Hello from Waves TTS.";
+        public required string Text { get; set; }
 
         /// <summary>
-        /// The voice identifier to use for speech generation. See the model card for available voices per model.<br/>
-        /// Default Value: magnus
+        /// The voice identifier to use for speech generation. See the model card for available voices per model.
         /// </summary>
-        /// <default>"magnus"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("voice_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string VoiceId { get; set; } = "magnus";
+        public required string VoiceId { get; set; }
 
         /// <summary>
         /// TTS model to route the request to. Controls which model pool serves<br/>
@@ -192,6 +188,11 @@ namespace SmallestAI
         /// playable in browsers and most media players. The server default<br/>
         /// is `pcm` when the field is omitted — the API playground uses<br/>
         /// `mp3` so the generated audio is directly playable.<br/>
+        /// On `POST /waves/v1/tts`, the response `Content-Type` follows it:<br/>
+        /// `pcm` is `application/octet-stream`, `wav` is `audio/wav`, `mp3`<br/>
+        /// is `audio/mpeg`, and `ulaw` and `alaw` are `audio/basic`. `pcm`<br/>
+        /// has no WAV header, so send `wav` if you save the response to a<br/>
+        /// `.wav` file.<br/>
         /// Default Value: pcm
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("output_format")]
@@ -233,12 +234,10 @@ namespace SmallestAI
         /// Initializes a new instance of the <see cref="TtsRequest" /> class.
         /// </summary>
         /// <param name="text">
-        /// The text to convert to speech. Max 8000 characters after trim; whitespace-only strings are rejected.<br/>
-        /// Default Value: Hello from Waves TTS.
+        /// The text to convert to speech. Max 8000 characters after trim; whitespace-only strings are rejected.
         /// </param>
         /// <param name="voiceId">
-        /// The voice identifier to use for speech generation. See the model card for available voices per model.<br/>
-        /// Default Value: magnus
+        /// The voice identifier to use for speech generation. See the model card for available voices per model.
         /// </param>
         /// <param name="model">
         /// TTS model to route the request to. Controls which model pool serves<br/>
@@ -377,6 +376,11 @@ namespace SmallestAI
         /// playable in browsers and most media players. The server default<br/>
         /// is `pcm` when the field is omitted — the API playground uses<br/>
         /// `mp3` so the generated audio is directly playable.<br/>
+        /// On `POST /waves/v1/tts`, the response `Content-Type` follows it:<br/>
+        /// `pcm` is `application/octet-stream`, `wav` is `audio/wav`, `mp3`<br/>
+        /// is `audio/mpeg`, and `ulaw` and `alaw` are `audio/basic`. `pcm`<br/>
+        /// has no WAV header, so send `wav` if you save the response to a<br/>
+        /// `.wav` file.<br/>
         /// Default Value: pcm
         /// </param>
         /// <param name="pronunciationDicts">

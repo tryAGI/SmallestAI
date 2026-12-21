@@ -9,6 +9,11 @@ namespace SmallestAI
     /// playable in browsers and most media players. The server default<br/>
     /// is `pcm` when the field is omitted — the API playground uses<br/>
     /// `mp3` so the generated audio is directly playable.<br/>
+    /// On `POST /waves/v1/tts`, the response `Content-Type` follows it:<br/>
+    /// `pcm` is `application/octet-stream`, `wav` is `audio/wav`, `mp3`<br/>
+    /// is `audio/mpeg`, and `ulaw` and `alaw` are `audio/basic`. `pcm`<br/>
+    /// has no WAV header, so send `wav` if you save the response to a<br/>
+    /// `.wav` file.<br/>
     /// Default Value: pcm
     /// </summary>
     public enum TtsRequestOutputFormat
