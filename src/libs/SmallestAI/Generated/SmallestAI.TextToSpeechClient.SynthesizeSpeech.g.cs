@@ -1234,6 +1234,132 @@ namespace SmallestAI
         /// </summary>
         /// <param name="xExpireContent"></param>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::SmallestAI.ApiException"></exception>
+        public async global::System.Threading.Tasks.Task<long> SynthesizeSpeechWriteToAsync(
+
+            global::SmallestAI.TtsRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::SmallestAI.WavesV1TtsPostParametersXExpireContent? xExpireContent = default,
+            global::SmallestAI.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            destination = destination ?? throw new global::System.ArgumentNullException(nameof(destination));
+
+            using var __stream = await SynthesizeSpeechAsStreamAsync(
+
+                request: request,
+                xExpireContent: xExpireContent,
+                requestOptions: requestOptions,
+                cancellationToken: cancellationToken
+            ).ConfigureAwait(false);
+
+            long __written = 0;
+            while (true)
+            {
+                var __memory = destination.GetMemory(8192);
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                var __read = await __stream.ReadAsync(__memory, cancellationToken).ConfigureAwait(false);
+#else
+                var __rented = global::System.Buffers.ArrayPool<byte>.Shared.Rent(__memory.Length);
+                int __read;
+                try
+                {
+                    __read = await __stream.ReadAsync(__rented, 0, __memory.Length, cancellationToken).ConfigureAwait(false);
+                    if (__read > 0)
+                    {
+                        new global::System.ReadOnlySpan<byte>(__rented, 0, __read).CopyTo(__memory.Span);
+                    }
+                }
+                finally
+                {
+                    global::System.Buffers.ArrayPool<byte>.Shared.Return(__rented);
+                }
+#endif
+                if (__read == 0)
+                {
+                    break;
+                }
+
+                destination.Advance(__read);
+                __written += __read;
+            }
+
+            return __written;
+        }
+        /// <summary>
+        /// Synthesize speech<br/>
+        /// Synthesize speech from text in a single request. Pass `text` + `voice_id`, get back binary audio.<br/>
+        /// Set `model` to `lightning_v3.1_pro`, or to `lightning_v3.1_pro_10_26` for the [preview Pro checkpoint](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints) for English, Spanish and Hindi. Other request parameters are identical across models. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, requests that set it or omit `model` are served and billed as `lightning_v3.1_pro`. Hebrew (`he`) isn't supported on Pro, so those requests fail. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// **Language behaviour on `lightning_v3.1_pro`:** pass `language: en` for UK + American accented English, pass `language: hi` for Indian accented English + Hindi (code-switching), or omit `language` to default to `en + hi` (mixed Indian + Western English coverage). Pro supports 31 languages total (10 Indic, 8 Asian &amp; Middle Eastern, 13 European including Dutch and Swedish). Pass the matching ISO 639-1 code (e.g. `ta`, `de`, `ja`) with a Pro voice from that language, or use `auto` to route across all supported languages with any English or Hindi voice. See the [Lightning v3.1 Pro model card](/model-cards/text-to-speech/lightning-v-3-1-pro#supported-languages) for the full list. On the preview checkpoint `lightning_v3.1_pro_10_26`, pass `en` (English), `es` (Spanish with English code-switching) or `hi` (Hindi with English code-switching); see [Checkpoints](/model-cards/text-to-speech/lightning-v-3-1-pro#checkpoints).<br/>
+        /// ## When to use this<br/>
+        /// - **Use this** for short utterances you can render before playback (notifications, prompts, batch jobs, audio file generation).<br/>
+        /// - **Use `/waves/v1/tts/live`** when you want playback to start before the full audio is ready (long passages, latency-sensitive apps).<br/>
+        /// - **Use `/waves/v1/tts/live`** (WebSocket) when text arrives incrementally (LLM token streams, live captioning).<br/>
+        /// ## Key features<br/>
+        /// - 44 kHz natural, expressive synthesis<br/>
+        /// - Model selectable per request via `model` body parameter<br/>
+        /// - Cloned voice IDs (`voice_*`) work on `lightning_v3.1_pro`, the same param as catalog voices<br/>
+        /// - 31 languages with dedicated voices (10 Indic, 8 Asian &amp; Middle Eastern, 13 European); `language: en` → UK + American accented English; `language: hi` → Indian accented English + Hindi; omit `language` → defaults to `en + hi`. Pass `language: auto` for cross-language routing.<br/>
+        /// - Output formats: `pcm`, `mp3`, `wav`, `ulaw`, `alaw`<br/>
+        /// - Sample rates: 8 kHz – 44.1 kHz<br/>
+        /// - Speed: 0.5× – 2×<br/>
+        /// - Per-call pronunciation dictionaries via `pronunciation_dicts`<br/>
+        /// ## Examples<br/>
+        /// **cURL — Lightning v3.1 Pro (omit `language` → defaults to `en + hi`)**<br/>
+        /// ```bash<br/>
+        /// curl -X POST "https://api.smallest.ai/waves/v1/tts" \<br/>
+        ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
+        ///   -H "Content-Type: application/json" \<br/>
+        ///   -H "Accept: audio/wav" \<br/>
+        ///   -d '{<br/>
+        ///     "text": "Hello from the Lightning v3.1 Pro pool.",<br/>
+        ///     "voice_id": "meher",<br/>
+        ///     "model": "lightning_v3.1_pro",<br/>
+        ///     "sample_rate": 24000,<br/>
+        ///     "output_format": "wav"<br/>
+        ///   }' --output speech.wav<br/>
+        /// ```<br/>
+        /// **cURL — Lightning v3.1 Pro with explicit `language: en` (UK + American accented English)**<br/>
+        /// ```bash<br/>
+        /// curl -X POST "https://api.smallest.ai/waves/v1/tts" \<br/>
+        ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
+        ///   -H "Content-Type: application/json" \<br/>
+        ///   -H "Accept: audio/wav" \<br/>
+        ///   -d '{<br/>
+        ///     "text": "Good morning, this is a Pro voice speaking.",<br/>
+        ///     "voice_id": "meher",<br/>
+        ///     "model": "lightning_v3.1_pro",<br/>
+        ///     "language": "en",<br/>
+        ///     "sample_rate": 24000,<br/>
+        ///     "output_format": "wav"<br/>
+        ///   }' --output speech.wav<br/>
+        /// ```<br/>
+        /// **cURL — Lightning v3.1 Pro with explicit `language: hi` (Indian accented English + Hindi)**<br/>
+        /// ```bash<br/>
+        /// curl -X POST "https://api.smallest.ai/waves/v1/tts" \<br/>
+        ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
+        ///   -H "Content-Type: application/json" \<br/>
+        ///   -H "Accept: audio/wav" \<br/>
+        ///   -d '{<br/>
+        ///     "text": "Namaste, this is an Indian-accented Pro voice.",<br/>
+        ///     "voice_id": "meher",<br/>
+        ///     "model": "lightning_v3.1_pro",<br/>
+        ///     "language": "hi",<br/>
+        ///     "sample_rate": 24000,<br/>
+        ///     "output_format": "wav"<br/>
+        ///   }' --output speech.wav<br/>
+        /// ```<br/>
+        /// ## Common gotchas<br/>
+        /// - **Use Lightning v3.1 Pro voices.** Pair voices from the Pro catalog with `model=lightning_v3.1_pro`; a voice outside the catalog returns `400`. `lightning_v3.1` was retired on Nov 30, 2026. Since Dec 17, 2026, it's served and billed as `lightning_v3.1_pro`. See [Deprecation notices](/api-reference/deprecations/models).<br/>
+        /// - **Cloned voices** (`voice_*`): create them with `model: lightning-v3.1-pro` on the voice-cloning API, then use the `voice_id` with `model: lightning_v3.1_pro`. The voice-cloning API still defaults to `lightning-v3.1` when `model` is omitted, so set it.<br/>
+        /// - **44.1 kHz output** is supported but most playback environments are happy with 24 kHz — drop the sample rate if bandwidth matters.
+        /// </summary>
+        /// <param name="xExpireContent"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::SmallestAI.ApiException"></exception>
