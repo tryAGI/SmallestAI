@@ -60,7 +60,7 @@ namespace SmallestAI
         ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{<br/>
-        ///     "model": "electron",<br/>
+        ///     "model": "electron-v1",<br/>
         ///     "messages": [<br/>
         ///       {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ]<br/>
@@ -75,7 +75,7 @@ namespace SmallestAI
         ///     api_key=os.environ["SMALLEST_API_KEY"],<br/>
         /// )<br/>
         /// response = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[<br/>
         ///         {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ],<br/>
@@ -90,7 +90,7 @@ namespace SmallestAI
         ///   apiKey: process.env.SMALLEST_API_KEY,<br/>
         /// });<br/>
         /// const response = await client.chat.completions.create({<br/>
-        ///   model: "electron",<br/>
+        ///   model: "electron-v1",<br/>
         ///   messages: [<br/>
         ///     { role: "user", content: "Write one sentence about why the sky is blue." },<br/>
         ///   ],<br/>
@@ -100,7 +100,7 @@ namespace SmallestAI
         /// **Streaming with usage** (Python)<br/>
         /// ```python<br/>
         /// stream = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[{"role": "user", "content": "Tell me a one-sentence fun fact."}],<br/>
         ///     stream=True,<br/>
         ///     stream_options={"include_usage": True},<br/>
@@ -280,7 +280,7 @@ namespace SmallestAI
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseHeadersRead,
+                completionOption: global::SmallestAI.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseHeadersRead),
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -321,6 +321,26 @@ namespace SmallestAI
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::SmallestAI.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -422,7 +442,7 @@ namespace SmallestAI
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Bad request: schema validation, unsupported parameter (`n > 1`, `prompt_logprobs`), context length exceeded, or invalid field value forwarded by the model, or a `model` the region doesn't serve (`type: invalid_request_error`). Also returned when your credits are used up (`type` and `code`: `insufficient_quota`).
+                            // Bad request: schema validation, unsupported parameter (`n > 1`, `prompt_logprobs`), context length exceeded, or invalid field value forwarded by the model, or an unknown `model` (`type: invalid_request_error`). Also returned when your credits are used up (`type` and `code`: `insufficient_quota`).
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
@@ -496,7 +516,7 @@ namespace SmallestAI
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Your plan doesn't include Electron, or your organization's billing is blocked (`type: permission_error`). An access token (`wat_…`) instead of an API key is also refused with `403`, by authentication, with the body `{"error": "forbidden"}`.
+                            // Your organization doesn't have access to this model (`type: permission_error`, `code: model_access_denied`), or its billing is blocked: `type: insufficient_quota` with `code` `invoice_overdue` or `overage_limit_reached`, otherwise `type: permission_error`. An access token (`wat_…`) instead of an API key is also refused with `403`, by authentication, with the body `{"error": "forbidden"}`.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
@@ -533,7 +553,7 @@ namespace SmallestAI
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Requests-per-minute limit (`type: requests`) or concurrency cap (`type: concurrency`) hit. `code` is `rate_limit_exceeded`. Wait for the seconds in the `Retry-After` header before retrying. No `Retry-After` means your plan doesn't include this API.
+                            // You reached one of the model's limits. `type` names it: `requests` (requests per minute), `concurrency` (requests in flight), `uncached_input_tokens` or `output_tokens` (tokens per minute). `code` is `rate_limit_exceeded`. Wait for the seconds in the `Retry-After` header before retrying.
                             if ((int)__response.StatusCode == 429)
                             {
                                 string? __content_429 = null;
@@ -770,7 +790,7 @@ namespace SmallestAI
         ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{<br/>
-        ///     "model": "electron",<br/>
+        ///     "model": "electron-v1",<br/>
         ///     "messages": [<br/>
         ///       {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ]<br/>
@@ -785,7 +805,7 @@ namespace SmallestAI
         ///     api_key=os.environ["SMALLEST_API_KEY"],<br/>
         /// )<br/>
         /// response = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[<br/>
         ///         {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ],<br/>
@@ -800,7 +820,7 @@ namespace SmallestAI
         ///   apiKey: process.env.SMALLEST_API_KEY,<br/>
         /// });<br/>
         /// const response = await client.chat.completions.create({<br/>
-        ///   model: "electron",<br/>
+        ///   model: "electron-v1",<br/>
         ///   messages: [<br/>
         ///     { role: "user", content: "Write one sentence about why the sky is blue." },<br/>
         ///   ],<br/>
@@ -810,7 +830,7 @@ namespace SmallestAI
         /// **Streaming with usage** (Python)<br/>
         /// ```python<br/>
         /// stream = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[{"role": "user", "content": "Tell me a one-sentence fun fact."}],<br/>
         ///     stream=True,<br/>
         ///     stream_options={"include_usage": True},<br/>
@@ -829,10 +849,9 @@ namespace SmallestAI
         /// </summary>
         /// <param name="xExpireContent"></param>
         /// <param name="model">
-        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
-        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
-        /// message lists the models that region serves. Send `electron-2.0`<br/>
-        /// requests to `api.india.smallest.ai` if you are outside India.
+        /// Model ID. `electron` is another name for `electron-v1`. Each model<br/>
+        /// has its own access and limits. The old name `electron-2.0`<br/>
+        /// returns `400`; use `electron-v2`.
         /// </param>
         /// <param name="messages">
         /// Chat history. Standard OpenAI message array.

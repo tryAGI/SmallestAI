@@ -4,10 +4,9 @@
 namespace SmallestAI
 {
     /// <summary>
-    /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
-    /// USA region it returns `400` (`invalid_request_error`), and the<br/>
-    /// message lists the models that region serves. Send `electron-2.0`<br/>
-    /// requests to `api.india.smallest.ai` if you are outside India.
+    /// Model ID. `electron` is another name for `electron-v1`. Each model<br/>
+    /// has its own access and limits. The old name `electron-2.0`<br/>
+    /// returns `400`; use `electron-v2`.
     /// </summary>
     public enum ChatCompletionRequestModel
     {
@@ -18,7 +17,11 @@ namespace SmallestAI
         /// <summary>
         ///
         /// </summary>
-        Electron20,
+        ElectronV1,
+        /// <summary>
+        ///
+        /// </summary>
+        ElectronV2,
     }
 
     /// <summary>
@@ -34,7 +37,8 @@ namespace SmallestAI
             return value switch
             {
                 ChatCompletionRequestModel.Electron => "electron",
-                ChatCompletionRequestModel.Electron20 => "electron-2.0",
+                ChatCompletionRequestModel.ElectronV1 => "electron-v1",
+                ChatCompletionRequestModel.ElectronV2 => "electron-v2",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -46,7 +50,8 @@ namespace SmallestAI
             return value switch
             {
                 "electron" => ChatCompletionRequestModel.Electron,
-                "electron-2.0" => ChatCompletionRequestModel.Electron20,
+                "electron-v1" => ChatCompletionRequestModel.ElectronV1,
+                "electron-v2" => ChatCompletionRequestModel.ElectronV2,
                 _ => null,
             };
         }

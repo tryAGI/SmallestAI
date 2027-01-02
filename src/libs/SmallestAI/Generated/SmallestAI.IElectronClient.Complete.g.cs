@@ -26,7 +26,7 @@ namespace SmallestAI
         ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{<br/>
-        ///     "model": "electron",<br/>
+        ///     "model": "electron-v1",<br/>
         ///     "messages": [<br/>
         ///       {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ]<br/>
@@ -41,7 +41,7 @@ namespace SmallestAI
         ///     api_key=os.environ["SMALLEST_API_KEY"],<br/>
         /// )<br/>
         /// response = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[<br/>
         ///         {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ],<br/>
@@ -56,7 +56,7 @@ namespace SmallestAI
         ///   apiKey: process.env.SMALLEST_API_KEY,<br/>
         /// });<br/>
         /// const response = await client.chat.completions.create({<br/>
-        ///   model: "electron",<br/>
+        ///   model: "electron-v1",<br/>
         ///   messages: [<br/>
         ///     { role: "user", content: "Write one sentence about why the sky is blue." },<br/>
         ///   ],<br/>
@@ -66,7 +66,7 @@ namespace SmallestAI
         /// **Streaming with usage** (Python)<br/>
         /// ```python<br/>
         /// stream = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[{"role": "user", "content": "Tell me a one-sentence fun fact."}],<br/>
         ///     stream=True,<br/>
         ///     stream_options={"include_usage": True},<br/>
@@ -116,7 +116,7 @@ namespace SmallestAI
         ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{<br/>
-        ///     "model": "electron",<br/>
+        ///     "model": "electron-v1",<br/>
         ///     "messages": [<br/>
         ///       {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ]<br/>
@@ -131,7 +131,7 @@ namespace SmallestAI
         ///     api_key=os.environ["SMALLEST_API_KEY"],<br/>
         /// )<br/>
         /// response = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[<br/>
         ///         {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ],<br/>
@@ -146,7 +146,7 @@ namespace SmallestAI
         ///   apiKey: process.env.SMALLEST_API_KEY,<br/>
         /// });<br/>
         /// const response = await client.chat.completions.create({<br/>
-        ///   model: "electron",<br/>
+        ///   model: "electron-v1",<br/>
         ///   messages: [<br/>
         ///     { role: "user", content: "Write one sentence about why the sky is blue." },<br/>
         ///   ],<br/>
@@ -156,7 +156,7 @@ namespace SmallestAI
         /// **Streaming with usage** (Python)<br/>
         /// ```python<br/>
         /// stream = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[{"role": "user", "content": "Tell me a one-sentence fun fact."}],<br/>
         ///     stream=True,<br/>
         ///     stream_options={"include_usage": True},<br/>
@@ -206,7 +206,7 @@ namespace SmallestAI
         ///   -H "Authorization: Bearer $SMALLEST_API_KEY" \<br/>
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{<br/>
-        ///     "model": "electron",<br/>
+        ///     "model": "electron-v1",<br/>
         ///     "messages": [<br/>
         ///       {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ]<br/>
@@ -221,7 +221,7 @@ namespace SmallestAI
         ///     api_key=os.environ["SMALLEST_API_KEY"],<br/>
         /// )<br/>
         /// response = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[<br/>
         ///         {"role": "user", "content": "Write one sentence about why the sky is blue."}<br/>
         ///     ],<br/>
@@ -236,7 +236,7 @@ namespace SmallestAI
         ///   apiKey: process.env.SMALLEST_API_KEY,<br/>
         /// });<br/>
         /// const response = await client.chat.completions.create({<br/>
-        ///   model: "electron",<br/>
+        ///   model: "electron-v1",<br/>
         ///   messages: [<br/>
         ///     { role: "user", content: "Write one sentence about why the sky is blue." },<br/>
         ///   ],<br/>
@@ -246,7 +246,7 @@ namespace SmallestAI
         /// **Streaming with usage** (Python)<br/>
         /// ```python<br/>
         /// stream = client.chat.completions.create(<br/>
-        ///     model="electron",<br/>
+        ///     model="electron-v1",<br/>
         ///     messages=[{"role": "user", "content": "Tell me a one-sentence fun fact."}],<br/>
         ///     stream=True,<br/>
         ///     stream_options={"include_usage": True},<br/>
@@ -265,10 +265,9 @@ namespace SmallestAI
         /// </summary>
         /// <param name="xExpireContent"></param>
         /// <param name="model">
-        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
-        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
-        /// message lists the models that region serves. Send `electron-2.0`<br/>
-        /// requests to `api.india.smallest.ai` if you are outside India.
+        /// Model ID. `electron` is another name for `electron-v1`. Each model<br/>
+        /// has its own access and limits. The old name `electron-2.0`<br/>
+        /// returns `400`; use `electron-v2`.
         /// </param>
         /// <param name="messages">
         /// Chat history. Standard OpenAI message array.

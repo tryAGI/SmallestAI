@@ -10,10 +10,9 @@ namespace SmallestAI
     public sealed partial class ChatCompletionRequest
     {
         /// <summary>
-        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
-        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
-        /// message lists the models that region serves. Send `electron-2.0`<br/>
-        /// requests to `api.india.smallest.ai` if you are outside India.
+        /// Model ID. `electron` is another name for `electron-v1`. Each model<br/>
+        /// has its own access and limits. The old name `electron-2.0`<br/>
+        /// returns `400`; use `electron-v2`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("model")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::SmallestAI.JsonConverters.ChatCompletionRequestModelJsonConverter))]
@@ -156,10 +155,9 @@ namespace SmallestAI
         /// Initializes a new instance of the <see cref="ChatCompletionRequest" /> class.
         /// </summary>
         /// <param name="model">
-        /// Model ID. `electron-2.0` is served in the India region only. In the<br/>
-        /// USA region it returns `400` (`invalid_request_error`), and the<br/>
-        /// message lists the models that region serves. Send `electron-2.0`<br/>
-        /// requests to `api.india.smallest.ai` if you are outside India.
+        /// Model ID. `electron` is another name for `electron-v1`. Each model<br/>
+        /// has its own access and limits. The old name `electron-2.0`<br/>
+        /// returns `400`; use `electron-v2`.
         /// </param>
         /// <param name="messages">
         /// Chat history. Standard OpenAI message array.

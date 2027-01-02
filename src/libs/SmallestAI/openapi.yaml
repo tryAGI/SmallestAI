@@ -1040,7 +1040,7 @@
       "post": {
         "operationId": "electron_complete",
         "summary": "Chat Completions (Electron)",
-        "description": "Generate a chat completion with Electron. OpenAI-compatible\nrequest/response shape — point any OpenAI SDK at\n`https://api.smallest.ai/waves/v1` and it just works.\n\nSet `stream: true` to receive tokens via Server-Sent Events. With\n`stream_options: { include_usage: true }`, the final SSE chunk\ncarries the `usage` block. Add `continuous_usage_stats: true` to\nget the counts so far on every chunk, which you still have if the\nstream is cut short.\n\nTool calling follows OpenAI's `tools` array convention. When you\nprovide a voice-agent-style system prompt, Electron emits a short\nfiller phrase in the assistant message `content` field alongside\n`tool_calls` — see the [Tool Calling guide](/models/llm/tool-function-calling)\nfor the voice-agent pattern.\n\n## Examples\n\n**cURL**\n```bash\ncurl -X POST \"https://api.smallest.ai/waves/v1/chat/completions\" \\\n  -H \"Authorization: Bearer $SMALLEST_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"electron\",\n    \"messages\": [\n      {\"role\": \"user\", \"content\": \"Write one sentence about why the sky is blue.\"}\n    ]\n  }'\n```\n\n**Python** (`pip install openai`)\n```python\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.smallest.ai/waves/v1\",\n    api_key=os.environ[\"SMALLEST_API_KEY\"],\n)\n\nresponse = client.chat.completions.create(\n    model=\"electron\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Write one sentence about why the sky is blue.\"}\n    ],\n)\n\nprint(response.choices[0].message.content)\n```\n\n**JavaScript / TypeScript** (`npm install openai`)\n```typescript\nimport OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  baseURL: \"https://api.smallest.ai/waves/v1\",\n  apiKey: process.env.SMALLEST_API_KEY,\n});\n\nconst response = await client.chat.completions.create({\n  model: \"electron\",\n  messages: [\n    { role: \"user\", content: \"Write one sentence about why the sky is blue.\" },\n  ],\n});\n\nconsole.log(response.choices[0].message.content);\n```\n\n**Streaming with usage** (Python)\n```python\nstream = client.chat.completions.create(\n    model=\"electron\",\n    messages=[{\"role\": \"user\", \"content\": \"Tell me a one-sentence fun fact.\"}],\n    stream=True,\n    stream_options={\"include_usage\": True},\n)\nfor chunk in stream:\n    if chunk.choices and chunk.choices[0].delta.content:\n        print(chunk.choices[0].delta.content, end=\"\", flush=True)\n    if chunk.usage:\n        print(f\"\\n\\nTokens: {chunk.usage.total_tokens}\")\n```\n\n## Common gotchas\n\n- **Base URL is `/waves/v1`**, not `/v1`. The OpenAI SDK appends `/chat/completions` for you.\n- **`stream_options.include_usage: true`** is required for exact token accounting on streaming calls — the final SSE chunk carries the `usage` block.\n- **`n > 1` and `prompt_logprobs` are rejected.** Use multiple requests if you need parallel completions.\n- **Auth header is `Authorization: Bearer $SMALLEST_API_KEY`** — get the key from the [Smallest AI Console](https://app.smallest.ai/dashboard/api-keys).\n",
+        "description": "Generate a chat completion with Electron. OpenAI-compatible\nrequest/response shape — point any OpenAI SDK at\n`https://api.smallest.ai/waves/v1` and it just works.\n\nSet `stream: true` to receive tokens via Server-Sent Events. With\n`stream_options: { include_usage: true }`, the final SSE chunk\ncarries the `usage` block. Add `continuous_usage_stats: true` to\nget the counts so far on every chunk, which you still have if the\nstream is cut short.\n\nTool calling follows OpenAI's `tools` array convention. When you\nprovide a voice-agent-style system prompt, Electron emits a short\nfiller phrase in the assistant message `content` field alongside\n`tool_calls` — see the [Tool Calling guide](/models/llm/tool-function-calling)\nfor the voice-agent pattern.\n\n## Examples\n\n**cURL**\n```bash\ncurl -X POST \"https://api.smallest.ai/waves/v1/chat/completions\" \\\n  -H \"Authorization: Bearer $SMALLEST_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"electron-v1\",\n    \"messages\": [\n      {\"role\": \"user\", \"content\": \"Write one sentence about why the sky is blue.\"}\n    ]\n  }'\n```\n\n**Python** (`pip install openai`)\n```python\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.smallest.ai/waves/v1\",\n    api_key=os.environ[\"SMALLEST_API_KEY\"],\n)\n\nresponse = client.chat.completions.create(\n    model=\"electron-v1\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Write one sentence about why the sky is blue.\"}\n    ],\n)\n\nprint(response.choices[0].message.content)\n```\n\n**JavaScript / TypeScript** (`npm install openai`)\n```typescript\nimport OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  baseURL: \"https://api.smallest.ai/waves/v1\",\n  apiKey: process.env.SMALLEST_API_KEY,\n});\n\nconst response = await client.chat.completions.create({\n  model: \"electron-v1\",\n  messages: [\n    { role: \"user\", content: \"Write one sentence about why the sky is blue.\" },\n  ],\n});\n\nconsole.log(response.choices[0].message.content);\n```\n\n**Streaming with usage** (Python)\n```python\nstream = client.chat.completions.create(\n    model=\"electron-v1\",\n    messages=[{\"role\": \"user\", \"content\": \"Tell me a one-sentence fun fact.\"}],\n    stream=True,\n    stream_options={\"include_usage\": True},\n)\nfor chunk in stream:\n    if chunk.choices and chunk.choices[0].delta.content:\n        print(chunk.choices[0].delta.content, end=\"\", flush=True)\n    if chunk.usage:\n        print(f\"\\n\\nTokens: {chunk.usage.total_tokens}\")\n```\n\n## Common gotchas\n\n- **Base URL is `/waves/v1`**, not `/v1`. The OpenAI SDK appends `/chat/completions` for you.\n- **`stream_options.include_usage: true`** is required for exact token accounting on streaming calls — the final SSE chunk carries the `usage` block.\n- **`n > 1` and `prompt_logprobs` are rejected.** Use multiple requests if you need parallel completions.\n- **Auth header is `Authorization: Bearer $SMALLEST_API_KEY`** — get the key from the [Smallest AI Console](https://app.smallest.ai/dashboard/api-keys).\n",
         "tags": [
           "electron"
         ],
@@ -1072,7 +1072,7 @@
             }
           },
           "400": {
-            "description": "Bad request: schema validation, unsupported parameter\n(`n > 1`, `prompt_logprobs`), context length exceeded, or\ninvalid field value forwarded by the model, or a `model` the\nregion doesn't serve (`type: invalid_request_error`). Also returned when your credits\nare used up (`type` and `code`: `insufficient_quota`).\n",
+            "description": "Bad request: schema validation, unsupported parameter\n(`n > 1`, `prompt_logprobs`), context length exceeded, or\ninvalid field value forwarded by the model, or an unknown `model`\n(`type: invalid_request_error`). Also returned when your credits\nare used up (`type` and `code`: `insufficient_quota`).\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -1092,7 +1092,7 @@
             }
           },
           "403": {
-            "description": "Your plan doesn't include Electron, or your organization's billing\nis blocked (`type: permission_error`). An access token (`wat_…`)\ninstead of an API key is also refused with `403`, by\nauthentication, with the body `{\"error\": \"forbidden\"}`.\n",
+            "description": "Your organization doesn't have access to this model\n(`type: permission_error`, `code: model_access_denied`), or its\nbilling is blocked: `type: insufficient_quota` with `code`\n`invoice_overdue` or `overage_limit_reached`, otherwise\n`type: permission_error`. An access token (`wat_…`)\ninstead of an API key is also refused with `403`, by\nauthentication, with the body `{\"error\": \"forbidden\"}`.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -1102,7 +1102,7 @@
             }
           },
           "429": {
-            "description": "Requests-per-minute limit (`type: requests`) or concurrency cap\n(`type: concurrency`) hit. `code` is `rate_limit_exceeded`. Wait\nfor the seconds in the `Retry-After` header before retrying. No\n`Retry-After` means your plan doesn't include this API.\n",
+            "description": "You reached one of the model's limits. `type` names it: `requests`\n(requests per minute), `concurrency` (requests in flight),\n`uncached_input_tokens` or `output_tokens` (tokens per minute).\n`code` is `rate_limit_exceeded`. Wait for the seconds in the\n`Retry-After` header before retrying.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -2732,10 +2732,11 @@
       "ChatCompletionRequestModel": {
         "type": "string",
         "enum": [
-          "electron",
-          "electron-2.0"
+          "electron-v1",
+          "electron-v2",
+          "electron"
         ],
-        "description": "Model ID. `electron-2.0` is served in the India region only. In the\nUSA region it returns `400` (`invalid_request_error`), and the\nmessage lists the models that region serves. Send `electron-2.0`\nrequests to `api.india.smallest.ai` if you are outside India.\n",
+        "description": "Model ID. `electron` is another name for `electron-v1`. Each model\nhas its own access and limits. The old name `electron-2.0`\nreturns `400`; use `electron-v2`.\n",
         "title": "ChatCompletionRequestModel"
       },
       "ElectronToolCallType": {
@@ -2919,7 +2920,7 @@
         "properties": {
           "model": {
             "$ref": "#/components/schemas/ChatCompletionRequestModel",
-            "description": "Model ID. `electron-2.0` is served in the India region only. In the\nUSA region it returns `400` (`invalid_request_error`), and the\nmessage lists the models that region serves. Send `electron-2.0`\nrequests to `api.india.smallest.ai` if you are outside India.\n"
+            "description": "Model ID. `electron` is another name for `electron-v1`. Each model\nhas its own access and limits. The old name `electron-2.0`\nreturns `400`; use `electron-v2`.\n"
           },
           "messages": {
             "type": "array",
@@ -3166,7 +3167,7 @@
               "string",
               "null"
             ],
-            "description": "`rate_limit_exceeded` on rate-limit errors, `insufficient_quota`\nwhen credits run out. Otherwise `null`.\n"
+            "description": "`rate_limit_exceeded` on rate-limit errors, `model_access_denied`\nwhen your organization doesn't have access to the model,\n`insufficient_quota` when credits run out, `invoice_overdue` or\n`overage_limit_reached` when billing is blocked for that reason.\nOtherwise `null`.\n"
           }
         },
         "title": "ErrorError"
