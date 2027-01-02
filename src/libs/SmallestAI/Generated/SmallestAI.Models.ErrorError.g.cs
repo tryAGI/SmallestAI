@@ -41,8 +41,11 @@ namespace SmallestAI
         public string? Param { get; set; }
 
         /// <summary>
-        /// `rate_limit_exceeded` on rate-limit errors, `insufficient_quota`<br/>
-        /// when credits run out. Otherwise `null`.
+        /// `rate_limit_exceeded` on rate-limit errors, `model_access_denied`<br/>
+        /// when your organization doesn't have access to the model,<br/>
+        /// `insufficient_quota` when credits run out, `invoice_overdue` or<br/>
+        /// `overage_limit_reached` when billing is blocked for that reason.<br/>
+        /// Otherwise `null`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("code")]
         public string? Code { get; set; }
@@ -72,8 +75,11 @@ namespace SmallestAI
         /// The request field at fault, such as `model`, when there is one.
         /// </param>
         /// <param name="code">
-        /// `rate_limit_exceeded` on rate-limit errors, `insufficient_quota`<br/>
-        /// when credits run out. Otherwise `null`.
+        /// `rate_limit_exceeded` on rate-limit errors, `model_access_denied`<br/>
+        /// when your organization doesn't have access to the model,<br/>
+        /// `insufficient_quota` when credits run out, `invoice_overdue` or<br/>
+        /// `overage_limit_reached` when billing is blocked for that reason.<br/>
+        /// Otherwise `null`.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
